@@ -1,0 +1,25 @@
+recorded: 2026-12-04T21:28:00Z
+## hardware
+Model Name: MacBook Pro
+Model Identifier: Mac17,9
+Chip: Apple M5 Pro
+Total Number of Cores: 15 (5 Super and 10 Performance)
+Memory: 24 GB
+Storage: Medium Type: SSD, File System: APFS
+## operating system
+macOS 27.2.1 (build 26B131), kernel Darwin 27.2.0, arm64
+## docker
+Docker client 29.10.1, server 29.10.1
+Docker VM: Docker Desktop, Linux 7.0.14-linuxkit, 15 CPUs, 18967793664 bytes memory, storage driver overlayfs
+Runs limited to 1 CPU (--cpu-period=100000 --cpu-quota=100000) and --memory=16g, as in the authors' start.sh
+## java
+Docker image: maven:3.9.9-eclipse-temurin-8@sha256:e20e4fc05fb5480c884a1f750c362ed0e91aca15cec5736e12796713710ec9b3
+openjdk version "1.8.0_452"
+OpenJDK Runtime Environment (Temurin)(build 1.8.0_452-b09)
+OpenJDK 64-Bit Server VM (Temurin)(build 25.452-b09, mixed mode)
+Native: /opt/homebrew/opt/openjdk/bin/java
+openjdk version "27" 2026-09-15
+OpenJDK Runtime Environment Homebrew (build 27)
+OpenJDK 64-Bit Server VM Homebrew (build 27, mixed mode, sharing)
+## python (analysis only)
+Python 3.14.7

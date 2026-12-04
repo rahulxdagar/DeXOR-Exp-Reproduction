@@ -31,7 +31,28 @@ makes it bit-exact at no cost in ratio. Details are in [notes/journey_log.md](no
 | Compression MB/s geomean, DeXOR vs fastest | 14.94 vs 15.69 (Chimp) | 65.29 vs 132.28 (Gorilla) |
 | Decompression MB/s geomean, DeXOR vs fastest rival | 53.12 vs 44.41 (Chimp) | 158.03 vs 161.68 (Chimp) |
 
-![paper vs ours](figures/fig7_compare_docker-java8-1cpu.png)
+### The paper's Figure 7 next to ours
+
+![The paper's original Figure 7 next to our reproduction](figures/fig7_side_by_side.png)
+
+The same numbers on shared axes (hatched = paper, solid = ours):
+
+![paper vs ours on shared axes](figures/fig7_compare_docker-java8-1cpu.png)
+
+## Test machine
+
+| | Paper (Section 6.1 and the authors' scripts) | Ours |
+|---|---|---|
+| Machine | server with an Intel Xeon Gold 6348 (28 cores, 2.6 GHz base: Intel's spec, not stated in the paper) | MacBook Pro (Mac17,9), Apple M5 Pro, 15 cores (5 Super + 10 Performance) |
+| Memory | 512 GB | 24 GB |
+| Storage | not stated | internal SSD, APFS |
+| Operating system | not stated | macOS 27.2.1 |
+| Container | Docker; `start.sh` limits a run to 1 CPU and 16 GB | Docker Desktop 29.10.1 (Linux 7.0.14 VM), same limits: 1 CPU, 16 GB |
+| Java | not stated; the Dockerfile uses `openjdk:8-jdk-slim` (no longer available) | Temurin OpenJDK 1.8.0_452 in Docker; Homebrew OpenJDK 27 for the native macOS setup |
+
+Full record: `results/machine/machine_info.txt` (written by `scripts/machine_info.sh`).
+Because the machines differ, we compare rankings and ratios between methods, not absolute
+MB/s.
 
 ## Repository layout
 
@@ -50,6 +71,7 @@ makes it bit-exact at no cost in ratio. Details are in [notes/journey_log.md](no
 | `results/bench/` | clean-benchmark output |
 | `results/verify/` | losslessness checks and the ACB of the DeXOR variants |
 | `results/timer/`, `results/datasets/` | timer cost; dataset profile (rows, empty values, precision) |
+| `results/machine/` | test machine and software versions |
 | `figures/` | all figures |
 | `notes/journey_log.md` | what we did, in order, including the failed attempts |
 | `notes/open_questions.md` | gaps in the paper and how we filled each one |
@@ -93,6 +115,8 @@ scripts/run_authors_harness.sh docker-java8-1cpu 10 results/fig7/docker-java8-1c
 
 ## Figures
 
+- `fig7_original_paper.png`: the paper's Figure 7, cropped unchanged from page 9 of the PDF
+- `fig7_side_by_side.png`: the paper's original Figure 7 next to ours
 - `fig7_paper.png`: Figure 7 redrawn from the paper's Table 2
 - `fig7_ours_<setup>.png`, `fig7_compare_<setup>.png`: our Figure 7, and paper vs ours
 - `fig7_speed_relative_to_gorilla.png`: each method's speed relative to Gorilla, per setup
@@ -100,5 +124,7 @@ scripts/run_authors_harness.sh docker-java8-1cpu 10 results/fig7/docker-java8-1c
 
 ## License
 
-The authors' code under `upstream/` keeps its own license. Our scripts and notes are for
-coursework.
+The authors' code under `upstream/` keeps its own license. `figures/fig7_original_paper.png`
+is Figure 7 of Lv et al., PVLDB 19(5), 2026, (c) the authors, used unchanged under
+[CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). Our scripts and notes are
+for coursework.

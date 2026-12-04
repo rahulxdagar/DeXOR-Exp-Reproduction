@@ -22,7 +22,8 @@ if [ "${1:-}" != analysis ]; then
     scripts/build_harness.sh "$v"
   done
 
-  # 2. dataset profile
+  # 2. test machine and software versions; dataset profile
+  scripts/machine_info.sh > /dev/null
   "${PY[@]}" scripts/dataset_stats.py upstream/DeXOR/datasets/Overall results/datasets/dataset_profile.csv
 
   # 3. Figure 7 with the authors' harness: faithful, native, I/O untimed (10 runs each)
@@ -71,4 +72,5 @@ fi
 "${PY[@]}" scripts/analyze_fig7.py results/fig7/docker-java8-1cpu results/fig7/native-jdk27 \
   results/fig7/docker-java8-1cpu-io-outside results/bench/docker-java8-1cpu
 "${PY[@]}" scripts/analyze_exactness.py
+"${PY[@]}" scripts/fig7_side_by_side.py docker-java8-1cpu
 echo "done: see results/ and figures/"
