@@ -1,0 +1,132 @@
+diff -ruN a/src/main/java/algorithms/DeXOR/DeXORTools.java b/src/main/java/algorithms/DeXOR/DeXORTools.java
+--- a/src/main/java/algorithms/DeXOR/DeXORTools.java	2026-12-04 15:38:29
++++ b/src/main/java/algorithms/DeXOR/DeXORTools.java	2026-12-04 15:38:53
+@@ -23,6 +23,18 @@
+         return P10[pow];
+     }
+ 
++    // REPRODUCTION PATCH 0004: exact powers of ten as long (10^0 .. 10^17)
++    public static long getP10Long(int pow) {
++        return P10L[pow];
++    }
++
++    // REPRODUCTION PATCH 0004: the double nearest to the decimal n * 10^q.
++    // Exact for |n| < 2^53 and -22 <= q <= 22: n and 10^|q| are then exact doubles and
++    // IEEE 754 division / multiplication is correctly rounded.
++    public static double decimalToDouble(long n, int q) {
++        return q < 0 ? n / P10[off - q] : n * P10[off + q];
++    }
++
+     public static int getP2(int pow) {
+         return P2[pow];
+     }
+diff -ruN a/src/main/java/algorithms/DeXOR/decoder/DoubleDeXORDecoder.java b/src/main/java/algorithms/DeXOR/decoder/DoubleDeXORDecoder.java
+--- a/src/main/java/algorithms/DeXOR/decoder/DoubleDeXORDecoder.java	2026-12-04 15:38:29
++++ b/src/main/java/algorithms/DeXOR/decoder/DoubleDeXORDecoder.java	2026-12-04 15:38:53
+@@ -16,6 +16,8 @@
+     protected int contract_step = 0;
+ 
+     protected double previous_alpha = 0;
++    // REPRODUCTION PATCH 0004: integer prefix, so the value can be rebuilt as an exact decimal
++    protected long previous_alpha_int = 0;
+     protected Method method = new Native();
+     protected boolean skip = false;
+ 
+@@ -103,15 +105,17 @@
+                 if (con == 0) previous_q = in.readInt(5) - 20;
+                 previous_delta = in.readInt(4);
+                 double pow = DeXORTools.getP10(previous_q + previous_delta);
+-                previous_alpha = DeXORTools.truncate(previous_value / pow) * pow;
++                previous_alpha_int = DeXORTools.truncate(previous_value / pow);
+             }
+ 
+-            long sign = previous_alpha > 0 ? 1 : -1;
+-            if (DeXORTools.comp(previous_alpha, 0) == 0) sign = in.readBoolean() ? 1 : -1; // sign
++            // REPRODUCTION PATCH 0004: rebuild the double nearest to the decimal N * 10^q
++            // instead of the floating-point sum alpha + beta * 10^q.
++            long sign = previous_alpha_int > 0 ? 1 : -1;
++            if (previous_alpha_int == 0) sign = in.readBoolean() ? 1 : -1; // sign
+             long beta_star = sign * in.readLong(DeXORTools.decimalBits(previous_delta));
+-            double beta = beta_star * DeXORTools.getP10(previous_q);
++            long n = previous_alpha_int * DeXORTools.getP10Long(previous_delta) + beta_star;
+ 
+-            previous_value = previous_alpha + beta;
++            previous_value = DeXORTools.decimalToDouble(n, previous_q);
+ 
+             return previous_value;
+         }
+diff -ruN a/src/main/java/algorithms/DeXOR/encoder/DoubleDeXOREncoder.java b/src/main/java/algorithms/DeXOR/encoder/DoubleDeXOREncoder.java
+--- a/src/main/java/algorithms/DeXOR/encoder/DoubleDeXOREncoder.java	2026-12-04 15:38:29
++++ b/src/main/java/algorithms/DeXOR/encoder/DoubleDeXOREncoder.java	2026-12-04 15:38:53
+@@ -12,6 +12,8 @@
+     protected int previous_delta = 0;
+ 
+     protected long previous_exp = 1023;
++    // REPRODUCTION PATCH 0004: the integer prefix the decoder holds (it keeps it in case 10)
++    protected long decoder_alpha_int = 0;
+ 
+     protected int EL = 1;
+     protected int contract_step = 0;
+@@ -96,12 +98,14 @@
+ 
+             int delta = 0;
+             double alpha = 0;
++            long alpha_int = 0;
+             while (delta < 16) {
+                 double pow = DeXORTools.getP10(q + delta);
+                 long a = DeXORTools.truncate(value / pow);
+                 long b = DeXORTools.truncate(previous_value / pow);
+                 if (a == b) {
+                     alpha = a * pow;
++                    alpha_int = a;
+                     break;
+                 }
+                 delta++;
+@@ -110,12 +114,35 @@
+             double residual = value - alpha;
+             long beta = Math.round((residual) / pow);
+ 
+-            if (delta >= 16 || DeXORTools.comp(alpha + beta * pow, value, pow) != 0) { // Exception 10
++            // REPRODUCTION PATCH 0004 ("exact decimal"): upstream accepts the decimal path when
++            // alpha + beta * 10^q (computed in floating point) is within 10^q of the value, and the
++            // decoder returns that floating-point sum, which can differ from the value in the last
++            // bits. Here the decoder rebuilds the value as the double nearest to the decimal
++            // N * 10^q (N = integer prefix * 10^delta + beta), and the encoder takes the decimal
++            // path only if that gives back exactly the same 64-bit word; otherwise the value goes
++            // to the exception handler as before. The bit layout of the stream is unchanged.
++            boolean reuse = q == previous_q && delta == previous_delta;
++            long dec_alpha_int = reuse ? decoder_alpha_int : alpha_int;
++            long sign = dec_alpha_int == 0 ? (value > 0 ? 1 : -1) : (dec_alpha_int > 0 ? 1 : -1);
++            long abs_beta = Math.abs(beta);
++            boolean exact = delta < 16 && q >= -20 && q <= 11
++                    && (abs_beta >>> DeXORTools.decimalBits(delta)) == 0;
++            if (exact) {
++                try {
++                    long n = Math.addExact(Math.multiplyExact(dec_alpha_int, DeXORTools.getP10Long(delta)), sign * abs_beta);
++                    exact = Math.abs(n) < (1L << 53)
++                            && Double.doubleToRawLongBits(DeXORTools.decimalToDouble(n, q)) == Double.doubleToRawLongBits(value);
++                } catch (ArithmeticException overflow) {
++                    exact = false;
++                }
++            }
++            if (!exact) { // Exception 11
+                 out.write(true);
+                 out.write(true);
+                 ExceptionHandle(value);
+                 return;
+             }
++            decoder_alpha_int = dec_alpha_int;
+ 
+             beta = Math.abs(beta);
+             boolean flag = q == previous_q;
+@@ -134,8 +161,8 @@
+                 previous_delta = delta;
+             }
+ 
+-            // extra info
+-            if (DeXORTools.comp(alpha, 0) == 0) {
++            // extra info (sign bit, read by the decoder when ITS prefix is zero)
++            if (decoder_alpha_int == 0) {
+                 out.write(value > 0); // sign
+             }
+ 

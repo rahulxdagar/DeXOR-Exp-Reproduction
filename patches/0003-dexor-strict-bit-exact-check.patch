@@ -1,0 +1,47 @@
+diff -ruN a/src/main/java/algorithms/DeXOR/encoder/DoubleDeXOREncoder.java b/src/main/java/algorithms/DeXOR/encoder/DoubleDeXOREncoder.java
+--- a/src/main/java/algorithms/DeXOR/encoder/DoubleDeXOREncoder.java	2026-12-04 15:30:45
++++ b/src/main/java/algorithms/DeXOR/encoder/DoubleDeXOREncoder.java	2026-12-04 15:30:45
+@@ -12,6 +12,8 @@
+     protected int previous_delta = 0;
+ 
+     protected long previous_exp = 1023;
++    // REPRODUCTION PATCH 0003: the prefix the decoder will use (it reuses the previous one in case 10)
++    protected double decoder_alpha = 0;
+ 
+     protected int EL = 1;
+     protected int contract_step = 0;
+@@ -110,12 +112,22 @@
+             double residual = value - alpha;
+             long beta = Math.round((residual) / pow);
+ 
+-            if (delta >= 16 || DeXORTools.comp(alpha + beta * pow, value, pow) != 0) { // Exception 10
++            // REPRODUCTION PATCH 0003 ("strict"): upstream accepts the decimal path when the
++            // rebuilt value is within 10^q of the original, so the decoder may return a
++            // different 64-bit word. Here the decimal path is accepted only if the decoder
++            // will rebuild exactly the same word; otherwise the exception handler stores
++            // the raw sign and fraction bits. The compressed format and decoder are unchanged.
++            boolean reuse = q == previous_q && delta == previous_delta;
++            double decAlpha = reuse ? decoder_alpha : alpha;
++            long sign = DeXORTools.comp(decAlpha, 0) == 0 ? (value > 0 ? 1 : -1) : (decAlpha > 0 ? 1 : -1);
++            double rebuilt = decAlpha + (sign * Math.abs(beta)) * pow;
++            if (delta >= 16 || Double.doubleToRawLongBits(rebuilt) != Double.doubleToRawLongBits(value)) {
+                 out.write(true);
+                 out.write(true);
+                 ExceptionHandle(value);
+                 return;
+             }
++            decoder_alpha = decAlpha;
+ 
+             beta = Math.abs(beta);
+             boolean flag = q == previous_q;
+@@ -134,8 +146,8 @@
+                 previous_delta = delta;
+             }
+ 
+-            // extra info
+-            if (DeXORTools.comp(alpha, 0) == 0) {
++            // extra info (sign bit read by the decoder when ITS prefix is zero)
++            if (DeXORTools.comp(decoder_alpha, 0) == 0) {
+                 out.write(value > 0); // sign
+             }
+ 

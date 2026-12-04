@@ -1,0 +1,7 @@
+variant,round,comp_geomean_MBps,decomp_geomean_MBps
+exact,1,110.66,616.29
+exact,2,119.77,623.95
+exact,3,119.60,603.04
+orig,1,124.57,601.05
+orig,2,131.14,567.67
+orig,3,134.07,645.50
