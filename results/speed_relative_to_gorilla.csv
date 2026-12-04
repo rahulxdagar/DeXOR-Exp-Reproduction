@@ -1,0 +1,41 @@
+setup,method,metric,ratio
+Paper (Table 2),Chimp,comp_speed,1.1254956951119583
+Paper (Table 2),Chimp,decomp_speed,1.0728531736904108
+Paper (Table 2),Elf,comp_speed,0.7841597398547582
+Paper (Table 2),Elf,decomp_speed,0.769705216761909
+Paper (Table 2),ElfPlus,comp_speed,1.0859898747989831
+Paper (Table 2),ElfPlus,decomp_speed,0.6258260389624172
+Paper (Table 2),DeXOR,comp_speed,1.0715207025953495
+Paper (Table 2),DeXOR,decomp_speed,1.2832398273437016
+"Authors' harness, Java 8, 1 CPU",Chimp,comp_speed,0.9830223923285651
+"Authors' harness, Java 8, 1 CPU",Chimp,decomp_speed,1.0831212651880788
+"Authors' harness, Java 8, 1 CPU",Elf,comp_speed,0.7269102827361279
+"Authors' harness, Java 8, 1 CPU",Elf,decomp_speed,0.818523646159388
+"Authors' harness, Java 8, 1 CPU",ElfPlus,comp_speed,0.7709384087541709
+"Authors' harness, Java 8, 1 CPU",ElfPlus,decomp_speed,0.8382276687101353
+"Authors' harness, Java 8, 1 CPU",DeXOR,comp_speed,0.49361930459348613
+"Authors' harness, Java 8, 1 CPU",DeXOR,decomp_speed,1.0587038944242244
+"Authors' harness, JDK 27 macOS",Chimp,comp_speed,0.9560630469461472
+"Authors' harness, JDK 27 macOS",Chimp,decomp_speed,0.9812596396269961
+"Authors' harness, JDK 27 macOS",Elf,comp_speed,1.1028927664517196
+"Authors' harness, JDK 27 macOS",Elf,decomp_speed,1.3918119247952878
+"Authors' harness, JDK 27 macOS",ElfPlus,comp_speed,1.1135901878307632
+"Authors' harness, JDK 27 macOS",ElfPlus,decomp_speed,1.4360100260065845
+"Authors' harness, JDK 27 macOS",DeXOR,comp_speed,1.4392120959263417
+"Authors' harness, JDK 27 macOS",DeXOR,decomp_speed,2.1186171886602887
+"Authors' harness, I/O untimed",Chimp,comp_speed,0.9991090793104505
+"Authors' harness, I/O untimed",Chimp,decomp_speed,1.1290661282735197
+"Authors' harness, I/O untimed",Elf,comp_speed,0.6052224300931335
+"Authors' harness, I/O untimed",Elf,decomp_speed,0.7061987740292921
+"Authors' harness, I/O untimed",ElfPlus,comp_speed,0.6670898673514064
+"Authors' harness, I/O untimed",ElfPlus,decomp_speed,0.7170854545512962
+"Authors' harness, I/O untimed",DeXOR,comp_speed,0.37490727810706675
+"Authors' harness, I/O untimed",DeXOR,decomp_speed,0.9204663657068244
+Clean benchmark,Chimp,comp_speed,0.9557560258345024
+Clean benchmark,Chimp,decomp_speed,1.2288439332757088
+Clean benchmark,Elf,comp_speed,0.5486668565211495
+Clean benchmark,Elf,decomp_speed,0.7674855031267367
+Clean benchmark,ElfPlus,comp_speed,0.5082309391127908
+Clean benchmark,ElfPlus,decomp_speed,0.6801942973763376
+Clean benchmark,DeXOR,comp_speed,0.3703107368749164
+Clean benchmark,DeXOR,decomp_speed,1.2076563992030809

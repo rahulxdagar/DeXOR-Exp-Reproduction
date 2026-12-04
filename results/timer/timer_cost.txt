@@ -1,0 +1,6 @@
+docker-java8-1cpu java=1.8.0_452 os=Linux calls=40000000 ns_per_call=14.3 min_nonzero_delta_ns=41 zero_deltas=74.1% (sink 1)
+docker-java8-1cpu java=1.8.0_452 os=Linux calls=40000000 ns_per_call=14.3 min_nonzero_delta_ns=41 zero_deltas=73.9% (sink 0)
+docker-java8-1cpu java=1.8.0_452 os=Linux calls=40000000 ns_per_call=14.2 min_nonzero_delta_ns=41 zero_deltas=74.0% (sink 1)
+native-jdk27 java=27 os=Mac OS X calls=40000000 ns_per_call=7.6 min_nonzero_delta_ns=41 zero_deltas=84.5% (sink 1)
+native-jdk27 java=27 os=Mac OS X calls=40000000 ns_per_call=7.6 min_nonzero_delta_ns=41 zero_deltas=84.3% (sink 0)
+native-jdk27 java=27 os=Mac OS X calls=40000000 ns_per_call=7.6 min_nonzero_delta_ns=41 zero_deltas=85.5% (sink 0)
