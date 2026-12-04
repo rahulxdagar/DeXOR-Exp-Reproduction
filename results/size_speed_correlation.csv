@@ -1,0 +1,6 @@
+setup,comp_speed,decomp_speed
+Paper (Table 2),0.2,0.1
+"Authors' harness, Java 8, 1 CPU",-0.67,-0.05
+"Authors' harness, JDK 27 macOS",0.63,0.95
+"Authors' harness, I/O untimed",-0.7,-0.42
+Clean benchmark,-0.6,-0.06

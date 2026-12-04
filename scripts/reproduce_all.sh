@@ -73,4 +73,5 @@ fi
   results/fig7/docker-java8-1cpu-io-outside results/bench/docker-java8-1cpu
 "${PY[@]}" scripts/analyze_exactness.py
 "${PY[@]}" scripts/fig7_side_by_side.py docker-java8-1cpu
+"${PY[@]}" scripts/size_speed_correlation.py
 echo "done: see results/ and figures/"

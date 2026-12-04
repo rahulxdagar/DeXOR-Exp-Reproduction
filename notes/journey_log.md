@@ -133,7 +133,8 @@ at 158 MB/s against Chimp's 162.
 What holds in every setup: DeXOR decompresses much faster than Elf and Elf+, and compresses
 faster than Camel. What does not: DeXOR against Gorilla and Chimp, in either direction.
 
-Our absolute speeds are 8-40 times the paper's, because our machine is faster and newer.
+Our absolute speeds are 3-10 times the paper's in the faithful setup (1.3-25 times across
+all four setups, geometric means), because our machine is newer and the setups differ.
 That is why we compare methods with each other rather than raw MB/s.
 
 **Why the speed results move.** We found three measurement effects:
