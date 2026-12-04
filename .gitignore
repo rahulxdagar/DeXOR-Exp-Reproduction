@@ -7,3 +7,4 @@ __pycache__/
 # editor files
 .idea/
 .vscode/
+report/
