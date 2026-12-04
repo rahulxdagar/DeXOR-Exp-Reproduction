@@ -64,8 +64,8 @@ All Java code is built and run with Java 8 (`maven:3.9.9-eclipse-temurin-8`, pin
 digest), because the authors' Dockerfile image `openjdk:8-jdk-slim` no longer exists.
 
 ```sh
-git clone --recurse-submodules <this repo>
-cd <this repo>
+git clone --recurse-submodules https://github.com/rahulxdagar/DeXOR-Exp-Reproduction.git
+cd DeXOR-Exp-Reproduction
 scripts/reproduce_all.sh            # everything, about 6 min on an Apple M5 Pro
 scripts/reproduce_all.sh analysis   # only rebuild tables and figures from results/
 ```
