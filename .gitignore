@@ -1,0 +1,9 @@
+# build and scratch output (recreated by scripts/setup.sh)
+work/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+# editor files
+.idea/
+.vscode/

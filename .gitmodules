@@ -1,0 +1,3 @@
+[submodule "upstream/DeXOR"]
+	path = upstream/DeXOR
+	url = https://github.com/SuDIS-ZJU/DeXOR.git
