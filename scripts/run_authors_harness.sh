@@ -58,6 +58,9 @@ for i in $(seq -w 1 "$RUNS"); do
       (cd "$RUN_DIR/storage" && find . -type f -exec stat -f '%N,%z' {} \;) | sed 's#^\./##' | sort \
         > "$RUN_DIR/compressed_sizes.csv"
       rm -rf "$RUN_DIR/storage"
+      # the driver logs absolute paths: keep the log independent of the local folder
+      R="$ROOT" perl -pi -e 's/\Q$ENV{R}\E/<repo>/g; s#(/private)?/var/folders/[^/]+/[^/]+/T/tmp\.[A-Za-z0-9]+#<tmp>#g' \
+        "$RUN_DIR/stdout.log"
       ;;
     *) echo "unknown env $ENV_NAME" >&2; exit 1 ;;
   esac
