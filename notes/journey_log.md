@@ -175,7 +175,7 @@ Other observations:
    about 20-60 ns to encode, so the harness timer is of the same size as the work it
    measures. On a server with a slow clock source (e.g. some VMs), timer cost could
    dominate, which would fit the paper's slow, closely bunched speeds. We cannot check
-   this without the authors (question in the email).
+   this without access to the authors' machine (`notes/open_questions.md`, question 2).
 
 ## 10. Is DeXOR lossless? Cost of making it bit-exact
 
@@ -212,8 +212,55 @@ files, DeXOR's ACB moves by at most 0.6 bits (IR 8.01 -> 8.62); the ranking of m
 these four datasets does not change (DeXOR best on AP, PM, IR; on WS it ties with Camel,
 10.79 vs 10.85). The truncation is a reporting problem, not a change to the conclusion.
 
-## 12. Still to do
+## 12. Communication with the authors
 
-- Email the authors (draft: `notes/email_to_authors.md`), log any reply here.
-- Optional: Table 4 (schemes with larger buffers), via `Main -m`.
+Decision (2026-12-04): we did not contact the authors. The code and all 22 datasets
+behind Table 2 are public, and every gap we hit could be filled from the code or by
+measuring. The open questions and how we answered each one are listed in
+`notes/open_questions.md`. The only question left open is which machine and storage the
+authors used for the speed runs (Section 9).
+
+## 13. Fresh-clone check, run time, and where the files go
+
+To test the repository as a grader would use it, we cloned it into an empty temporary
+folder (the submodule fetched from GitHub) and ran `scripts/reproduce_all.sh` once.
+
+- Finished without errors in **357 s (about 6 minutes)** on the M5 Pro: builds of all five
+  variants ~40 s; each 10-run setup of the authors' harness ~55 s; clean benchmark ~50 s;
+  losslessness checks ~11 s; paired benchmark of patch 0004 ~80 s; timer test and
+  analysis ~15 s.
+- ACB identical to the committed results in all three harness setups (largest
+  difference 0).
+- Docker speeds: the median cell differs from the committed run by 2-3%.
+- Native macOS speeds did not repeat: decompression cells differed by a median of 51%.
+  The only difference was the folder. In the native setup the harness writes its
+  compressed files inside the repository, and the fresh clone lived in a temporary
+  folder outside the project.
+
+Follow-up test, `scripts/native_location_test.sh`: two alternating rounds of 5 runs
+each, with the compressed files in the repository and then in a temporary folder. Same
+disk (APFS), JDK and jar. Geomean MB/s, repository folder vs temporary folder
+(`results/fig7/_attempts/native-location-test/summary.csv`):
+
+| Method | Compression | Decompression |
+|---|---|---|
+| Gorilla | 54-55 vs 56 | 59 vs 91-92 |
+| Chimp | 52-53 vs 54 | 58 vs 90-91 |
+| Elf | 60-61 vs 62 | 83 vs 117-119 |
+| Elf+ | 61-62 vs 62 | 85 vs 118-122 |
+| Camel | 61-64 vs 64-65 | 141-143 vs 187-192 |
+| DeXOR | 78-80 vs 80-81 | 125 vs 171-173 |
+
+Decompression is 1.4-1.55x faster outside the project folder, while compression barely
+changes. The decoder re-opens the file every 1 KB inside the timer, so this is the
+cost of opening a file in that folder. Something that watches the project folder but
+not the temporary one adds that cost. Spotlight indexing and the editor's file watcher
+are candidates; we did not test which. Gorilla and Chimp lose the most because they
+produce the most bytes, and therefore the most file opens. DeXOR's decompression lead
+over Gorilla drops from 2.1x to 1.9x. This is a third, very direct example that the
+harness's speeds measure the file system as well as the algorithm.
+
+## 14. Still to do
+
+- Optional: a second figure or table, if time allows.
 - Report.

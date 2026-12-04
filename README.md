@@ -1,6 +1,7 @@
 # Reproducing Figure 7 of DeXOR (PVLDB 19(5), 2026)
 
 Course project for CSI5137 (Data Management), University of Ottawa, Fall 2026.
+Group 17: Rahul Rahul and Prabhjot Singh.
 
 Paper: Lv et al., *DeXOR: Enabling XOR in Decimal Space for Streaming Lossless Compression of
 Floating-point Data*, PVLDB 19(5), 2026. Authors' code:
@@ -51,7 +52,7 @@ makes it bit-exact at no cost in ratio. Details are in [notes/journey_log.md](no
 | `results/timer/`, `results/datasets/` | timer cost; dataset profile (rows, empty values, precision) |
 | `figures/` | all figures |
 | `notes/journey_log.md` | what we did, in order, including the failed attempts |
-| `notes/email_to_authors.md` | questions sent to the authors |
+| `notes/open_questions.md` | gaps in the paper and how we filled each one |
 
 Build products go to `work/` (ignored by git).
 
@@ -65,7 +66,7 @@ digest), because the authors' Dockerfile image `openjdk:8-jdk-slim` no longer ex
 ```sh
 git clone --recurse-submodules <this repo>
 cd <this repo>
-scripts/reproduce_all.sh            # everything, 30-60 min
+scripts/reproduce_all.sh            # everything, about 6 min on an Apple M5 Pro
 scripts/reproduce_all.sh analysis   # only rebuild tables and figures from results/
 ```
 
@@ -86,7 +87,7 @@ scripts/run_authors_harness.sh docker-java8-1cpu 10 results/fig7/docker-java8-1c
 | Setup | Code | Timing |
 |---|---|---|
 | Authors' harness, Java 8, 1 CPU | upstream + 0001 | authors' (per value, cold, file I/O inside timer); compressed files inside the container |
-| Authors' harness, JDK 27 macOS | upstream + 0001 | same, on the host |
+| Authors' harness, JDK 27 macOS | upstream + 0001 | same, on the host; compressed files inside the repository folder (where the folder is matters: `scripts/native_location_test.sh`) |
 | Authors' harness, I/O untimed | + 0002 | same, but no file I/O inside the timer |
 | Clean benchmark (`Bench`) | + 0002 | 20 warm-up + 50 timed repetitions, one timer pair per loop, one JVM per method |
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Re-run every experiment in this repository, then rebuild all tables and figures.
 #
-#   scripts/reproduce_all.sh            everything (about 30-60 minutes on a laptop)
+#   scripts/reproduce_all.sh            everything (about 6 minutes on an Apple M5 Pro)
 #   scripts/reproduce_all.sh analysis   only rebuild tables and figures from results/
 #
 # Needs: git, Docker, Python 3 (a virtualenv in .venv is created from requirements.lock.txt).
