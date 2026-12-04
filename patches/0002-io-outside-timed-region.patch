@@ -1,0 +1,122 @@
+diff -ruN a/src/main/java/utils/StreamReader.java b/src/main/java/utils/StreamReader.java
+--- a/src/main/java/utils/StreamReader.java	2026-12-04 15:23:48
++++ b/src/main/java/utils/StreamReader.java	2026-12-04 15:24:21
+@@ -1,23 +1,38 @@
+ package utils;
+ 
+-import java.io.FileInputStream;
+-import java.io.FileOutputStream;
+ import java.io.IOException;
++import java.nio.file.Files;
++import java.nio.file.Paths;
++import java.util.Arrays;
+ 
++/*
++ * REPRODUCTION PATCH 0002 (speed sensitivity study only).
++ * Upstream re-opens the compressed file, skips to the last position and reads
++ * the next 1 KB every time its buffer runs out, inside the timed decode() call.
++ * This version reads the whole file once, in the constructor, which the upstream
++ * harness calls outside the timed region. Bytes past the end read as zero.
++ */
+ public class StreamReader {
+-    private int bufferSize = 1024;
+-    private byte[] buffer = new byte[bufferSize];
++    private static final int PAD = 64;
++    private byte[] buffer;
+     private int cachedBytes = 0;
+     private int pointer = 0;
+     private int leftBits = 8;
+ 
+-    private long breakpoint = 0;
+-
+     private String fileName;
+ 
+     public StreamReader(String fileName) {
+         this.fileName = fileName;
+-        cacheData();
++        try {
++            byte[] data = Files.readAllBytes(Paths.get(fileName));
++            buffer = Arrays.copyOf(data, data.length + PAD);
++            cachedBytes = buffer.length;
++        } catch (IOException e) {
++            e.printStackTrace();
++            buffer = new byte[PAD];
++            cachedBytes = PAD;
++        }
++        init();
+     }
+ 
+     public void init() {
+@@ -25,19 +40,6 @@
+         pointer = 0;
+     }
+ 
+-    private void cacheData(){
+-        try (FileInputStream fis = new FileInputStream(fileName)) {
+-            fis.skip(breakpoint);
+-            cachedBytes = fis.read(buffer);
+-            breakpoint += cachedBytes;
+-            init();
+-        } catch (IOException e) {
+-            e.printStackTrace();
+-        }
+-
+-    }
+-
+-
+     public long readLong(int size) {
+         long res = 0;
+         while (size >= leftBits) {
+@@ -45,12 +47,9 @@
+             res = (res << leftBits) | (buffer[pointer] & mask);
+             size -= leftBits;
+             pointer++;
+-            if (pointer >= cachedBytes) {
+-                try {
+-                    cacheData();
+-                } catch (Exception e) { //EOF
+-                    return res;
+-                }
++            if (pointer >= cachedBytes) { // past the padding: keep returning zeros
++                pointer = cachedBytes - 1;
++                buffer[pointer] = 0;
+             }
+             leftBits = 8;
+         }
+diff -ruN a/src/main/java/utils/StreamWriter.java b/src/main/java/utils/StreamWriter.java
+--- a/src/main/java/utils/StreamWriter.java	2026-12-04 15:23:48
++++ b/src/main/java/utils/StreamWriter.java	2026-12-04 15:24:21
+@@ -4,9 +4,16 @@
+ import java.io.IOException;
+ import java.util.Arrays;
+ 
++/*
++ * REPRODUCTION PATCH 0002 (speed sensitivity study only).
++ * Upstream flushes a 1 KB buffer to disk by opening and closing the output file
++ * every time the buffer fills, and that happens inside the timed encode() call.
++ * This version grows the buffer in memory and writes the file once, in clear(),
++ * which the upstream harness calls outside the timed region. The bit layout of
++ * the output is unchanged.
++ */
+ public class StreamWriter {
+-    private final int bufferSize = 1024;
+-    private byte[] buffer = new byte[bufferSize];
++    private byte[] buffer = new byte[1 << 16];
+     private int pointer = 0;
+     private int currentByte = 0;
+     private int leftBits = 8;
+@@ -32,13 +39,10 @@
+     private void saveByte() {
+         if (leftBits == 8) return;
+         currentByte <<= leftBits; // padding with 0
++        if (pointer >= buffer.length) buffer = Arrays.copyOf(buffer, buffer.length * 2);
+         buffer[pointer++] = (byte) currentByte;
+         leftBits = 8;
+         currentByte = 0;
+-        if (pointer >= bufferSize) {
+-            writeToDisk(buffer);
+-            pointer = 0;
+-        }
+     }
+ 
+     private void init() {
