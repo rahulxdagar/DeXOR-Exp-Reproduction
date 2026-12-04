@@ -1,0 +1,17 @@
+source,id,claim,value,holds,runs_holding,runs
+paper Table 2,A1,DeXOR has the lowest ACB geomean over all 22 datasets,DeXOR 17.82 vs best baseline Elf+ 27.31,True,-,-
+paper Table 2,A2,"DeXOR has the lowest ACB geomean on the low-dp datasets (~15% below the best rival, Camel)",DeXOR 12.70 vs Camel 14.86 (14.5% lower),True,-,-
+paper Table 2,A3,"DeXOR has the best ACB on every dataset except DPT, SUK, EVC (Camel, by <= 2 bits)","DeXOR not best on: DPT (best Camel, +1.13 bits), SUK (best Camel, +1.41 bits), EVC (best Camel, +0.28 bits)",True,-,-
+paper Table 2,S1,Compression speed: DeXOR within 5% of the fastest baseline (full geomean),DeXOR 14.94 vs Chimp 15.69 MB/s (-4.8%),True,-,-
+paper Table 2,S2,"Compression speed, low-dp: DeXOR outruns Elf+ by ~21% and Camel by ~4.7x","vs Elf+ +20.7%, vs Camel x5.68",True,-,-
+paper Table 2,S3,"Decompression speed: DeXOR fastest, ~20% above the best rival (full geomean)",DeXOR 53.12 vs Chimp 44.41 MB/s (+19.6%),True,-,-
+paper Table 2,S4,"Decompression speed, low-dp: DeXOR beats Camel by ~31% and Gorilla by ~41%","vs Camel +31.1%, vs Gorilla +41.2%",True,-,-
+paper Table 2,S5,Decompression speed: DeXOR is fastest on 13 of 22 datasets,13/22,True,-,-
+ours median (10 runs),A1,DeXOR has the lowest ACB geomean over all 22 datasets,DeXOR 17.82 vs best baseline Elf+ 27.31,True,10,10
+ours median (10 runs),A2,"DeXOR has the lowest ACB geomean on the low-dp datasets (~15% below the best rival, Camel)",DeXOR 12.70 vs Camel 14.86 (14.5% lower),True,10,10
+ours median (10 runs),A3,"DeXOR has the best ACB on every dataset except DPT, SUK, EVC (Camel, by <= 2 bits)","DeXOR not best on: DPT (best Camel, +1.13 bits), SUK (best Camel, +1.41 bits), EVC (best Camel, +0.28 bits)",True,10,10
+ours median (10 runs),S1,Compression speed: DeXOR within 5% of the fastest baseline (full geomean),DeXOR 65.29 vs Gorilla 132.28 MB/s (-50.6%),False,0,10
+ours median (10 runs),S2,"Compression speed, low-dp: DeXOR outruns Elf+ by ~21% and Camel by ~4.7x","vs Elf+ -13.3%, vs Camel x1.34",False,1,10
+ours median (10 runs),S3,"Decompression speed: DeXOR fastest, ~20% above the best rival (full geomean)",DeXOR 158.03 vs Chimp 161.68 MB/s (-2.3%),False,2,10
+ours median (10 runs),S4,"Decompression speed, low-dp: DeXOR beats Camel by ~31% and Gorilla by ~41%","vs Camel +9.3%, vs Gorilla +7.9%",False,4,10
+ours median (10 runs),S5,Decompression speed: DeXOR is fastest on 13 of 22 datasets,7/22,False,0,10

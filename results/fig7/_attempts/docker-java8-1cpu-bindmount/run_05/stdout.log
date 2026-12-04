@@ -1,0 +1,279 @@
+Elf compress "City-temp" success! Total 100001 values stored in "/out/storage/Elf/City-temp.elf". Finish time is 85.65ms and average bits is 20.78
+ElfPlus compress "City-temp" success! Total 100001 values stored in "/out/storage/ElfPlus/City-temp.elfplus". Finish time is 84.17ms and average bits is 18.35
+DeXOR compress "City-temp" success! Total 100001 values stored in "/out/storage/DeXOR/City-temp.dexor". Finish time is 71.18ms and average bits is 11.33
+Camel compress "City-temp" success! Total 100001 values stored in "/out/storage/Camel/City-temp.camel". Finish time is 79.87ms and average bits is 11.47
+Gorilla compress "City-temp" success! Total 100001 values stored in "/out/storage/Gorilla/City-temp.gorilla". Finish time is 49.50ms and average bits is 46.34
+Chimp compress "City-temp" success! Total 100001 values stored in "/out/storage/Chimp/City-temp.chimp". Finish time is 48.37ms and average bits is 45.75
+Elf compress "SSD-bench" success! Total 8927 values stored in "/out/storage/Elf/SSD-bench.elf". Finish time is 2.78ms and average bits is 18.24
+ElfPlus compress "SSD-bench" success! Total 8927 values stored in "/out/storage/ElfPlus/SSD-bench.elfplus". Finish time is 2.50ms and average bits is 16.24
+DeXOR compress "SSD-bench" success! Total 8927 values stored in "/out/storage/DeXOR/SSD-bench.dexor". Finish time is 2.29ms and average bits is 13.27
+Camel compress "SSD-bench" success! Total 8927 values stored in "/out/storage/Camel/SSD-bench.camel". Finish time is 3.17ms and average bits is 20.01
+Gorilla compress "SSD-bench" success! Total 8927 values stored in "/out/storage/Gorilla/SSD-bench.gorilla". Finish time is 3.75ms and average bits is 37.24
+Chimp compress "SSD-bench" success! Total 8927 values stored in "/out/storage/Chimp/SSD-bench.chimp". Finish time is 3.65ms and average bits is 34.99
+Elf compress "Stocks-UK" success! Total 100002 values stored in "/out/storage/Elf/Stocks-UK.elf". Finish time is 28.57ms and average bits is 24.25
+ElfPlus compress "Stocks-UK" success! Total 100002 values stored in "/out/storage/ElfPlus/Stocks-UK.elfplus". Finish time is 27.83ms and average bits is 22.82
+DeXOR compress "Stocks-UK" success! Total 100002 values stored in "/out/storage/DeXOR/Stocks-UK.dexor". Finish time is 19.21ms and average bits is 11.59
+Camel compress "Stocks-UK" success! Total 100002 values stored in "/out/storage/Camel/Stocks-UK.camel". Finish time is 19.06ms and average bits is 10.18
+Gorilla compress "Stocks-UK" success! Total 100002 values stored in "/out/storage/Gorilla/Stocks-UK.gorilla". Finish time is 38.47ms and average bits is 35.65
+Chimp compress "Stocks-UK" success! Total 100002 values stored in "/out/storage/Chimp/Stocks-UK.chimp". Finish time is 44.59ms and average bits is 43.31
+Elf compress "Bird-migration" success! Total 89867 values stored in "/out/storage/Elf/Bird-migration.elf". Finish time is 39.33ms and average bits is 36.12
+ElfPlus compress "Bird-migration" success! Total 89867 values stored in "/out/storage/ElfPlus/Bird-migration.elfplus". Finish time is 36.83ms and average bits is 34.61
+DeXOR compress "Bird-migration" success! Total 89867 values stored in "/out/storage/DeXOR/Bird-migration.dexor". Finish time is 27.52ms and average bits is 19.47
+Camel compress "Bird-migration" success! Total 2 values stored in "/out/storage/Camel/Bird-migration.camel". Finish time is 0.00ms and average bits is 32.00
+Gorilla compress "Bird-migration" success! Total 89867 values stored in "/out/storage/Gorilla/Bird-migration.gorilla". Finish time is 45.59ms and average bits is 49.28
+Chimp compress "Bird-migration" success! Total 89867 values stored in "/out/storage/Chimp/Bird-migration.chimp". Finish time is 49.49ms and average bits is 54.58
+Elf compress "Stocks-DE" success! Total 100002 values stored in "/out/storage/Elf/Stocks-DE.elf". Finish time is 32.73ms and average bits is 27.10
+ElfPlus compress "Stocks-DE" success! Total 100002 values stored in "/out/storage/ElfPlus/Stocks-DE.elfplus". Finish time is 29.94ms and average bits is 25.29
+DeXOR compress "Stocks-DE" success! Total 100002 values stored in "/out/storage/DeXOR/Stocks-DE.dexor". Finish time is 21.87ms and average bits is 12.22
+Camel compress "Stocks-DE" success! Total 100002 values stored in "/out/storage/Camel/Stocks-DE.camel". Finish time is 25.75ms and average bits is 13.58
+Gorilla compress "Stocks-DE" success! Total 100002 values stored in "/out/storage/Gorilla/Stocks-DE.gorilla". Finish time is 55.10ms and average bits is 46.18
+Chimp compress "Stocks-DE" success! Total 100002 values stored in "/out/storage/Chimp/Stocks-DE.chimp". Finish time is 59.16ms and average bits is 52.18
+Elf compress "Air-pressure" success! Total 10921 values stored in "/out/storage/Elf/Air-pressure.elf". Finish time is 4.61ms and average bits is 36.81
+ElfPlus compress "Air-pressure" success! Total 10921 values stored in "/out/storage/ElfPlus/Air-pressure.elfplus". Finish time is 3.95ms and average bits is 33.37
+DeXOR compress "Air-pressure" success! Total 10921 values stored in "/out/storage/DeXOR/Air-pressure.dexor". Finish time is 2.83ms and average bits is 14.87
+Camel compress "Air-pressure" success! Total 2 values stored in "/out/storage/Camel/Air-pressure.camel". Finish time is 0.00ms and average bits is 32.00
+Gorilla compress "Air-pressure" success! Total 10921 values stored in "/out/storage/Gorilla/Air-pressure.gorilla". Finish time is 5.31ms and average bits is 45.93
+Chimp compress "Air-pressure" success! Total 10921 values stored in "/out/storage/Chimp/Air-pressure.chimp". Finish time is 6.27ms and average bits is 56.76
+Elf compress "Basel-wind" success! Total 100000 values stored in "/out/storage/Elf/Basel-wind.elf". Finish time is 45.89ms and average bits is 39.33
+ElfPlus compress "Basel-wind" success! Total 100000 values stored in "/out/storage/ElfPlus/Basel-wind.elfplus". Finish time is 42.51ms and average bits is 37.80
+DeXOR compress "Basel-wind" success! Total 100000 values stored in "/out/storage/DeXOR/Basel-wind.dexor". Finish time is 47.68ms and average bits is 30.67
+Camel compress "Basel-wind" success! Total 3 values stored in "/out/storage/Camel/Basel-wind.camel". Finish time is 0.08ms and average bits is 26.67
+Gorilla compress "Basel-wind" success! Total 100000 values stored in "/out/storage/Gorilla/Basel-wind.gorilla". Finish time is 60.33ms and average bits is 59.79
+Chimp compress "Basel-wind" success! Total 100000 values stored in "/out/storage/Chimp/Basel-wind.chimp". Finish time is 59.44ms and average bits is 60.13
+Elf compress "electric_vehicle_charging" success! Total 3395 values stored in "/out/storage/Elf/electric_vehicle_charging.elf". Finish time is 1.21ms and average bits is 24.20
+ElfPlus compress "electric_vehicle_charging" success! Total 3395 values stored in "/out/storage/ElfPlus/electric_vehicle_charging.elfplus". Finish time is 1.01ms and average bits is 21.58
+DeXOR compress "electric_vehicle_charging" success! Total 3395 values stored in "/out/storage/DeXOR/electric_vehicle_charging.dexor". Finish time is 0.96ms and average bits is 14.13
+Camel compress "electric_vehicle_charging" success! Total 3395 values stored in "/out/storage/Camel/electric_vehicle_charging.camel". Finish time is 2.38ms and average bits is 13.85
+Gorilla compress "electric_vehicle_charging" success! Total 3395 values stored in "/out/storage/Gorilla/electric_vehicle_charging.gorilla". Finish time is 2.04ms and average bits is 59.33
+Chimp compress "electric_vehicle_charging" success! Total 3395 values stored in "/out/storage/Chimp/electric_vehicle_charging.chimp". Finish time is 2.37ms and average bits is 57.99
+Elf compress "Food-price" success! Total 100001 values stored in "/out/storage/Elf/Food-price.elf". Finish time is 23.83ms and average bits is 17.82
+ElfPlus compress "Food-price" success! Total 100001 values stored in "/out/storage/ElfPlus/Food-price.elfplus". Finish time is 22.58ms and average bits is 17.30
+DeXOR compress "Food-price" success! Total 100001 values stored in "/out/storage/DeXOR/Food-price.dexor". Finish time is 21.56ms and average bits is 12.38
+Camel compress "Food-price" success! Total 100001 values stored in "/out/storage/Camel/Food-price.camel". Finish time is 25.87ms and average bits is 14.28
+Gorilla compress "Food-price" success! Total 100001 values stored in "/out/storage/Gorilla/Food-price.gorilla". Finish time is 35.07ms and average bits is 32.26
+Chimp compress "Food-price" success! Total 100001 values stored in "/out/storage/Chimp/Food-price.chimp". Finish time is 36.51ms and average bits is 34.05
+Elf compress "Blockchain-tr" success! Total 99999 values stored in "/out/storage/Elf/Blockchain-tr.elf". Finish time is 28.45ms and average bits is 23.84
+ElfPlus compress "Blockchain-tr" success! Total 99999 values stored in "/out/storage/ElfPlus/Blockchain-tr.elfplus". Finish time is 25.75ms and average bits is 21.21
+DeXOR compress "Blockchain-tr" success! Total 99999 values stored in "/out/storage/DeXOR/Blockchain-tr.dexor". Finish time is 25.16ms and average bits is 15.00
+Camel compress "Blockchain-tr" success! Total 99999 values stored in "/out/storage/Camel/Blockchain-tr.camel". Finish time is 27.75ms and average bits is 19.97
+Gorilla compress "Blockchain-tr" success! Total 99999 values stored in "/out/storage/Gorilla/Blockchain-tr.gorilla". Finish time is 46.73ms and average bits is 44.82
+Chimp compress "Blockchain-tr" success! Total 99999 values stored in "/out/storage/Chimp/Blockchain-tr.chimp". Finish time is 57.90ms and average bits is 44.57
+Elf compress "POI-lon" success! Total 100001 values stored in "/out/storage/Elf/POI-lon.elf". Finish time is 72.19ms and average bits is 69.45
+ElfPlus compress "POI-lon" success! Total 100001 values stored in "/out/storage/ElfPlus/POI-lon.elfplus". Finish time is 72.40ms and average bits is 70.36
+DeXOR compress "POI-lon" success! Total 100001 values stored in "/out/storage/DeXOR/POI-lon.dexor". Finish time is 89.33ms and average bits is 58.70
+Camel compress "POI-lon" success! Total 2 values stored in "/out/storage/Camel/POI-lon.camel". Finish time is 0.00ms and average bits is 32.00
+Gorilla compress "POI-lon" success! Total 100001 values stored in "/out/storage/Gorilla/POI-lon.gorilla". Finish time is 68.58ms and average bits is 68.31
+Chimp compress "POI-lon" success! Total 100001 values stored in "/out/storage/Chimp/POI-lon.chimp". Finish time is 68.52ms and average bits is 64.60
+Elf compress "Bitcoin-price" success! Total 7116 values stored in "/out/storage/Elf/Bitcoin-price.elf". Finish time is 4.28ms and average bits is 43.92
+ElfPlus compress "Bitcoin-price" success! Total 7116 values stored in "/out/storage/ElfPlus/Bitcoin-price.elfplus". Finish time is 4.24ms and average bits is 40.97
+DeXOR compress "Bitcoin-price" success! Total 7116 values stored in "/out/storage/DeXOR/Bitcoin-price.dexor". Finish time is 3.50ms and average bits is 25.89
+Camel compress "Bitcoin-price" success! Total 7116 values stored in "/out/storage/Camel/Bitcoin-price.camel". Finish time is 3.72ms and average bits is 34.40
+Gorilla compress "Bitcoin-price" success! Total 7116 values stored in "/out/storage/Gorilla/Bitcoin-price.gorilla". Finish time is 3.70ms and average bits is 53.10
+Chimp compress "Bitcoin-price" success! Total 7116 values stored in "/out/storage/Chimp/Bitcoin-price.chimp". Finish time is 4.97ms and average bits is 58.59
+Elf compress "POI-lat" success! Total 100001 values stored in "/out/storage/Elf/POI-lat.elf". Finish time is 66.08ms and average bits is 64.39
+ElfPlus compress "POI-lat" success! Total 100001 values stored in "/out/storage/ElfPlus/POI-lat.elfplus". Finish time is 67.50ms and average bits is 65.34
+DeXOR compress "POI-lat" success! Total 100001 values stored in "/out/storage/DeXOR/POI-lat.dexor". Finish time is 84.21ms and average bits is 57.86
+Camel compress "POI-lat" success! Total 2 values stored in "/out/storage/Camel/POI-lat.camel". Finish time is 0.01ms and average bits is 32.00
+Gorilla compress "POI-lat" success! Total 100001 values stored in "/out/storage/Gorilla/POI-lat.gorilla". Finish time is 77.03ms and average bits is 61.94
+Chimp compress "POI-lat" success! Total 100001 values stored in "/out/storage/Chimp/POI-lat.chimp". Finish time is 62.75ms and average bits is 60.75
+Elf compress "Stocks-USA" success! Total 100002 values stored in "/out/storage/Elf/Stocks-USA.elf". Finish time is 30.07ms and average bits is 24.78
+ElfPlus compress "Stocks-USA" success! Total 100002 values stored in "/out/storage/ElfPlus/Stocks-USA.elfplus". Finish time is 26.59ms and average bits is 21.86
+DeXOR compress "Stocks-USA" success! Total 100002 values stored in "/out/storage/DeXOR/Stocks-USA.dexor". Finish time is 16.01ms and average bits is 9.71
+Camel compress "Stocks-USA" success! Total 100002 values stored in "/out/storage/Camel/Stocks-USA.camel". Finish time is 18.24ms and average bits is 11.45
+Gorilla compress "Stocks-USA" success! Total 100002 values stored in "/out/storage/Gorilla/Stocks-USA.gorilla". Finish time is 50.34ms and average bits is 43.85
+Chimp compress "Stocks-USA" success! Total 100002 values stored in "/out/storage/Chimp/Stocks-USA.chimp". Finish time is 50.30ms and average bits is 49.52
+Elf compress "Dew-point-temp" success! Total 100001 values stored in "/out/storage/Elf/Dew-point-temp.elf". Finish time is 32.82ms and average bits is 27.38
+ElfPlus compress "Dew-point-temp" success! Total 100001 values stored in "/out/storage/ElfPlus/Dew-point-temp.elfplus". Finish time is 29.53ms and average bits is 24.32
+DeXOR compress "Dew-point-temp" success! Total 100001 values stored in "/out/storage/DeXOR/Dew-point-temp.dexor". Finish time is 20.38ms and average bits is 13.22
+Camel compress "Dew-point-temp" success! Total 100001 values stored in "/out/storage/Camel/Dew-point-temp.camel". Finish time is 18.41ms and average bits is 12.09
+Gorilla compress "Dew-point-temp" success! Total 100001 values stored in "/out/storage/Gorilla/Dew-point-temp.gorilla". Finish time is 53.73ms and average bits is 53.71
+Chimp compress "Dew-point-temp" success! Total 100001 values stored in "/out/storage/Chimp/Dew-point-temp.chimp". Finish time is 56.99ms and average bits is 56.69
+Elf compress "PM10-dust" success! Total 4808 values stored in "/out/storage/Elf/PM10-dust.elf". Finish time is 1.09ms and average bits is 13.12
+ElfPlus compress "PM10-dust" success! Total 4808 values stored in "/out/storage/ElfPlus/PM10-dust.elfplus". Finish time is 0.93ms and average bits is 9.70
+DeXOR compress "PM10-dust" success! Total 4808 values stored in "/out/storage/DeXOR/PM10-dust.dexor". Finish time is 0.75ms and average bits is 7.12
+Camel compress "PM10-dust" success! Total 4808 values stored in "/out/storage/Camel/PM10-dust.camel". Finish time is 1.01ms and average bits is 10.79
+Gorilla compress "PM10-dust" success! Total 4808 values stored in "/out/storage/Gorilla/PM10-dust.gorilla". Finish time is 1.53ms and average bits is 32.12
+Chimp compress "PM10-dust" success! Total 4808 values stored in "/out/storage/Chimp/PM10-dust.chimp". Finish time is 1.62ms and average bits is 33.31
+Elf compress "IR-bio-temp" success! Total 13860 values stored in "/out/storage/Elf/IR-bio-temp.elf". Finish time is 3.83ms and average bits is 18.09
+ElfPlus compress "IR-bio-temp" success! Total 13860 values stored in "/out/storage/ElfPlus/IR-bio-temp.elfplus". Finish time is 2.63ms and average bits is 14.91
+DeXOR compress "IR-bio-temp" success! Total 13860 values stored in "/out/storage/DeXOR/IR-bio-temp.dexor". Finish time is 2.17ms and average bits is 8.01
+Camel compress "IR-bio-temp" success! Total 13860 values stored in "/out/storage/Camel/IR-bio-temp.camel". Finish time is 2.97ms and average bits is 11.59
+Gorilla compress "IR-bio-temp" success! Total 13860 values stored in "/out/storage/Gorilla/IR-bio-temp.gorilla". Finish time is 5.48ms and average bits is 39.73
+Chimp compress "IR-bio-temp" success! Total 13860 values stored in "/out/storage/Chimp/IR-bio-temp.chimp". Finish time is 5.79ms and average bits is 43.36
+Elf compress "Air-sensor" success! Total 8664 values stored in "/out/storage/Elf/Air-sensor.elf". Finish time is 6.18ms and average bits is 62.73
+ElfPlus compress "Air-sensor" success! Total 8664 values stored in "/out/storage/ElfPlus/Air-sensor.elfplus". Finish time is 6.42ms and average bits is 63.69
+DeXOR compress "Air-sensor" success! Total 8664 values stored in "/out/storage/DeXOR/Air-sensor.dexor". Finish time is 7.46ms and average bits is 52.28
+Camel compress "Air-sensor" success! Total 2 values stored in "/out/storage/Camel/Air-sensor.camel". Finish time is 0.00ms and average bits is 32.00
+Gorilla compress "Air-sensor" success! Total 8664 values stored in "/out/storage/Gorilla/Air-sensor.gorilla". Finish time is 4.88ms and average bits is 53.06
+Chimp compress "Air-sensor" success! Total 8664 values stored in "/out/storage/Chimp/Air-sensor.chimp". Finish time is 5.93ms and average bits is 58.33
+Elf compress "City-lat" success! Total 41001 values stored in "/out/storage/Elf/City-lat.elf". Finish time is 17.20ms and average bits is 36.53
+ElfPlus compress "City-lat" success! Total 41001 values stored in "/out/storage/ElfPlus/City-lat.elfplus". Finish time is 16.49ms and average bits is 34.56
+DeXOR compress "City-lat" success! Total 41001 values stored in "/out/storage/DeXOR/City-lat.dexor". Finish time is 15.31ms and average bits is 24.76
+Camel compress "City-lat" success! Total 41001 values stored in "/out/storage/Camel/City-lat.camel". Finish time is 16.54ms and average bits is 31.94
+Gorilla compress "City-lat" success! Total 41001 values stored in "/out/storage/Gorilla/City-lat.gorilla". Finish time is 26.36ms and average bits is 63.83
+Chimp compress "City-lat" success! Total 41001 values stored in "/out/storage/Chimp/City-lat.chimp". Finish time is 27.78ms and average bits is 61.71
+Elf compress "Wind-Speed" success! Total 4828 values stored in "/out/storage/Elf/Wind-Speed.elf". Finish time is 1.46ms and average bits is 16.44
+ElfPlus compress "Wind-Speed" success! Total 4828 values stored in "/out/storage/ElfPlus/Wind-Speed.elfplus". Finish time is 1.28ms and average bits is 14.27
+DeXOR compress "Wind-Speed" success! Total 4828 values stored in "/out/storage/DeXOR/Wind-Speed.dexor". Finish time is 1.37ms and average bits is 10.35
+Camel compress "Wind-Speed" success! Total 4828 values stored in "/out/storage/Camel/Wind-Speed.camel". Finish time is 1.13ms and average bits is 10.36
+Gorilla compress "Wind-Speed" success! Total 4828 values stored in "/out/storage/Gorilla/Wind-Speed.gorilla". Finish time is 3.89ms and average bits is 52.77
+Chimp compress "Wind-Speed" success! Total 4828 values stored in "/out/storage/Chimp/Wind-Speed.chimp". Finish time is 3.22ms and average bits is 51.94
+Elf compress "Basel-temp" success! Total 100001 values stored in "/out/storage/Elf/Basel-temp.elf". Finish time is 52.08ms and average bits is 39.81
+ElfPlus compress "Basel-temp" success! Total 100001 values stored in "/out/storage/ElfPlus/Basel-temp.elfplus". Finish time is 45.09ms and average bits is 37.21
+DeXOR compress "Basel-temp" success! Total 100001 values stored in "/out/storage/DeXOR/Basel-temp.dexor". Finish time is 40.10ms and average bits is 29.25
+Camel compress "Basel-temp" success! Total 2 values stored in "/out/storage/Camel/Basel-temp.camel". Finish time is 0.00ms and average bits is 32.00
+Gorilla compress "Basel-temp" success! Total 100001 values stored in "/out/storage/Gorilla/Basel-temp.gorilla". Finish time is 58.64ms and average bits is 58.71
+Chimp compress "Basel-temp" success! Total 100001 values stored in "/out/storage/Chimp/Basel-temp.chimp". Finish time is 60.64ms and average bits is 59.96
+Elf compress "City-lon" success! Total 41001 values stored in "/out/storage/Elf/City-lon.elf". Finish time is 19.95ms and average bits is 40.19
+ElfPlus compress "City-lon" success! Total 41001 values stored in "/out/storage/ElfPlus/City-lon.elfplus". Finish time is 18.52ms and average bits is 39.49
+DeXOR compress "City-lon" success! Total 41001 values stored in "/out/storage/DeXOR/City-lon.dexor". Finish time is 16.62ms and average bits is 26.53
+Camel compress "City-lon" success! Total 41001 values stored in "/out/storage/Camel/City-lon.camel". Finish time is 17.63ms and average bits is 34.41
+Gorilla compress "City-lon" success! Total 41001 values stored in "/out/storage/Gorilla/City-lon.gorilla". Finish time is 28.24ms and average bits is 68.02
+Chimp compress "City-lon" success! Total 41001 values stored in "/out/storage/Chimp/City-lon.chimp". Finish time is 25.72ms and average bits is 64.20
+Elf decompress "/out/storage/Elf/City-temp.elf" success! Total 100001 values. Finish time is 25.42ms
+ElfPlus decompress "/out/storage/ElfPlus/City-temp.elfplus" success! Total 100001 values. Finish time is 21.47ms
+DeXOR decompress "/out/storage/DeXOR/City-temp.dexor" success! Total 100001 values. Finish time is 68.02ms
+Camel decompress "/out/storage/Camel/City-temp.camel" success! Total 100001 values. Finish time is 15.05ms
+Gorilla decompress "/out/storage/Gorilla/City-temp.gorilla" success! Total 100001 values. Finish time is 82.63ms
+Chimp decompress "/out/storage/Chimp/City-temp.chimp" success! Total 100001 values. Finish time is 41.25ms
+Elf decompress "/out/storage/Elf/SSD-bench.elf" success! Total 8927 values. Finish time is 2.04ms
+ElfPlus decompress "/out/storage/ElfPlus/SSD-bench.elfplus" success! Total 8927 values. Finish time is 1.86ms
+DeXOR decompress "/out/storage/DeXOR/SSD-bench.dexor" success! Total 8927 values. Finish time is 1.28ms
+Camel decompress "/out/storage/Camel/SSD-bench.camel" success! Total 8927 values. Finish time is 1.94ms
+Gorilla decompress "/out/storage/Gorilla/SSD-bench.gorilla" success! Total 8927 values. Finish time is 3.01ms
+Chimp decompress "/out/storage/Chimp/SSD-bench.chimp" success! Total 8927 values. Finish time is 3.37ms
+Elf decompress "/out/storage/Elf/Stocks-UK.elf" success! Total 100002 values. Finish time is 24.79ms
+ElfPlus decompress "/out/storage/ElfPlus/Stocks-UK.elfplus" success! Total 100002 values. Finish time is 27.33ms
+DeXOR decompress "/out/storage/DeXOR/Stocks-UK.dexor" success! Total 100002 values. Finish time is 16.25ms
+Camel decompress "/out/storage/Camel/Stocks-UK.camel" success! Total 100002 values. Finish time is 13.13ms
+Gorilla decompress "/out/storage/Gorilla/Stocks-UK.gorilla" success! Total 100002 values. Finish time is 34.63ms
+Chimp decompress "/out/storage/Chimp/Stocks-UK.chimp" success! Total 100002 values. Finish time is 39.80ms
+Elf decompress "/out/storage/Elf/Bird-migration.elf" success! Total 89867 values. Finish time is 31.61ms
+ElfPlus decompress "/out/storage/ElfPlus/Bird-migration.elfplus" success! Total 89867 values. Finish time is 29.73ms
+DeXOR decompress "/out/storage/DeXOR/Bird-migration.dexor" success! Total 89867 values. Finish time is 18.35ms
+Error happened at 2 with v=24.58217 in Camel and decompress result is 24.0
+Camel decompress "/out/storage/Camel/Bird-migration.camel" failed!
+Gorilla decompress "/out/storage/Gorilla/Bird-migration.gorilla" success! Total 89867 values. Finish time is 39.37ms
+Chimp decompress "/out/storage/Chimp/Bird-migration.chimp" success! Total 89867 values. Finish time is 47.24ms
+Elf decompress "/out/storage/Elf/Stocks-DE.elf" success! Total 100002 values. Finish time is 27.81ms
+ElfPlus decompress "/out/storage/ElfPlus/Stocks-DE.elfplus" success! Total 100002 values. Finish time is 27.83ms
+DeXOR decompress "/out/storage/DeXOR/Stocks-DE.dexor" success! Total 100002 values. Finish time is 15.31ms
+Camel decompress "/out/storage/Camel/Stocks-DE.camel" success! Total 100002 values. Finish time is 16.19ms
+Gorilla decompress "/out/storage/Gorilla/Stocks-DE.gorilla" success! Total 100002 values. Finish time is 41.67ms
+Chimp decompress "/out/storage/Chimp/Stocks-DE.chimp" success! Total 100002 values. Finish time is 45.27ms
+Elf decompress "/out/storage/Elf/Air-pressure.elf" success! Total 10921 values. Finish time is 3.97ms
+ElfPlus decompress "/out/storage/ElfPlus/Air-pressure.elfplus" success! Total 10921 values. Finish time is 3.76ms
+DeXOR decompress "/out/storage/DeXOR/Air-pressure.dexor" success! Total 10921 values. Finish time is 1.74ms
+Error happened at 2 with v=88.51789 in Camel and decompress result is 88.0
+Camel decompress "/out/storage/Camel/Air-pressure.camel" failed!
+Gorilla decompress "/out/storage/Gorilla/Air-pressure.gorilla" success! Total 10921 values. Finish time is 4.42ms
+Chimp decompress "/out/storage/Chimp/Air-pressure.chimp" success! Total 10921 values. Finish time is 5.46ms
+Elf decompress "/out/storage/Elf/Basel-wind.elf" success! Total 100000 values. Finish time is 37.43ms
+ElfPlus decompress "/out/storage/ElfPlus/Basel-wind.elfplus" success! Total 100000 values. Finish time is 35.82ms
+DeXOR decompress "/out/storage/DeXOR/Basel-wind.dexor" success! Total 100000 values. Finish time is 29.53ms
+Error happened at 3 with v=1.1384199 in Camel and decompress result is 1.0
+Camel decompress "/out/storage/Camel/Basel-wind.camel" failed!
+Gorilla decompress "/out/storage/Gorilla/Basel-wind.gorilla" success! Total 100000 values. Finish time is 53.24ms
+Chimp decompress "/out/storage/Chimp/Basel-wind.chimp" success! Total 100000 values. Finish time is 60.88ms
+Elf decompress "/out/storage/Elf/electric_vehicle_charging.elf" success! Total 3395 values. Finish time is 0.98ms
+ElfPlus decompress "/out/storage/ElfPlus/electric_vehicle_charging.elfplus" success! Total 3395 values. Finish time is 0.77ms
+DeXOR decompress "/out/storage/DeXOR/electric_vehicle_charging.dexor" success! Total 3395 values. Finish time is 0.48ms
+Camel decompress "/out/storage/Camel/electric_vehicle_charging.camel" success! Total 3395 values. Finish time is 0.48ms
+Gorilla decompress "/out/storage/Gorilla/electric_vehicle_charging.gorilla" success! Total 3395 values. Finish time is 1.67ms
+Chimp decompress "/out/storage/Chimp/electric_vehicle_charging.chimp" success! Total 3395 values. Finish time is 1.68ms
+Elf decompress "/out/storage/Elf/Food-price.elf" success! Total 100001 values. Finish time is 19.68ms
+ElfPlus decompress "/out/storage/ElfPlus/Food-price.elfplus" success! Total 100001 values. Finish time is 19.74ms
+DeXOR decompress "/out/storage/DeXOR/Food-price.dexor" success! Total 100001 values. Finish time is 14.59ms
+Error happened at 506 with v=1625000.0 in Camel and decompress result is 52136.0
+Camel decompress "/out/storage/Camel/Food-price.camel" failed!
+Gorilla decompress "/out/storage/Gorilla/Food-price.gorilla" success! Total 100001 values. Finish time is 30.45ms
+Chimp decompress "/out/storage/Chimp/Food-price.chimp" success! Total 100001 values. Finish time is 30.48ms
+Elf decompress "/out/storage/Elf/Blockchain-tr.elf" success! Total 99999 values. Finish time is 24.80ms
+ElfPlus decompress "/out/storage/ElfPlus/Blockchain-tr.elfplus" success! Total 99999 values. Finish time is 22.61ms
+DeXOR decompress "/out/storage/DeXOR/Blockchain-tr.dexor" success! Total 99999 values. Finish time is 16.96ms
+Camel decompress "/out/storage/Camel/Blockchain-tr.camel" success! Total 99999 values. Finish time is 25.23ms
+Gorilla decompress "/out/storage/Gorilla/Blockchain-tr.gorilla" success! Total 99999 values. Finish time is 40.71ms
+Chimp decompress "/out/storage/Chimp/Blockchain-tr.chimp" success! Total 99999 values. Finish time is 39.79ms
+Elf decompress "/out/storage/Elf/POI-lon.elf" success! Total 100001 values. Finish time is 60.44ms
+ElfPlus decompress "/out/storage/ElfPlus/POI-lon.elfplus" success! Total 100001 values. Finish time is 63.88ms
+DeXOR decompress "/out/storage/DeXOR/POI-lon.dexor" success! Total 100001 values. Finish time is 54.28ms
+Error happened at 4839 with v=0.0 in Camel and decompress result is -4839.0
+Camel decompress "/out/storage/Camel/POI-lon.camel" failed!
+Gorilla decompress "/out/storage/Gorilla/POI-lon.gorilla" success! Total 100001 values. Finish time is 62.76ms
+Chimp decompress "/out/storage/Chimp/POI-lon.chimp" success! Total 100001 values. Finish time is 62.66ms
+Elf decompress "/out/storage/Elf/Bitcoin-price.elf" success! Total 7116 values. Finish time is 3.07ms
+ElfPlus decompress "/out/storage/ElfPlus/Bitcoin-price.elfplus" success! Total 7116 values. Finish time is 2.87ms
+DeXOR decompress "/out/storage/DeXOR/Bitcoin-price.dexor" success! Total 7116 values. Finish time is 1.83ms
+Error happened at 1541 with v=518560.4878 in Camel and decompress result is 59808.4878
+Camel decompress "/out/storage/Camel/Bitcoin-price.camel" failed!
+Gorilla decompress "/out/storage/Gorilla/Bitcoin-price.gorilla" success! Total 7116 values. Finish time is 3.36ms
+Chimp decompress "/out/storage/Chimp/Bitcoin-price.chimp" success! Total 7116 values. Finish time is 16.47ms
+Elf decompress "/out/storage/Elf/POI-lat.elf" success! Total 100001 values. Finish time is 55.51ms
+ElfPlus decompress "/out/storage/ElfPlus/POI-lat.elfplus" success! Total 100001 values. Finish time is 58.03ms
+DeXOR decompress "/out/storage/DeXOR/POI-lat.dexor" success! Total 100001 values. Finish time is 54.43ms
+Error happened at 5103 with v=0.0 in Camel and decompress result is 47159.5
+Camel decompress "/out/storage/Camel/POI-lat.camel" failed!
+Gorilla decompress "/out/storage/Gorilla/POI-lat.gorilla" success! Total 100001 values. Finish time is 53.97ms
+Chimp decompress "/out/storage/Chimp/POI-lat.chimp" success! Total 100001 values. Finish time is 52.52ms
+Elf decompress "/out/storage/Elf/Stocks-USA.elf" success! Total 100002 values. Finish time is 25.07ms
+ElfPlus decompress "/out/storage/ElfPlus/Stocks-USA.elfplus" success! Total 100002 values. Finish time is 22.99ms
+DeXOR decompress "/out/storage/DeXOR/Stocks-USA.dexor" success! Total 100002 values. Finish time is 12.19ms
+Camel decompress "/out/storage/Camel/Stocks-USA.camel" success! Total 100002 values. Finish time is 13.38ms
+Gorilla decompress "/out/storage/Gorilla/Stocks-USA.gorilla" success! Total 100002 values. Finish time is 40.51ms
+Chimp decompress "/out/storage/Chimp/Stocks-USA.chimp" success! Total 100002 values. Finish time is 49.92ms
+Elf decompress "/out/storage/Elf/Dew-point-temp.elf" success! Total 100001 values. Finish time is 30.00ms
+ElfPlus decompress "/out/storage/ElfPlus/Dew-point-temp.elfplus" success! Total 100001 values. Finish time is 28.40ms
+DeXOR decompress "/out/storage/DeXOR/Dew-point-temp.dexor" success! Total 100001 values. Finish time is 15.32ms
+Camel decompress "/out/storage/Camel/Dew-point-temp.camel" success! Total 100001 values. Finish time is 14.01ms
+Gorilla decompress "/out/storage/Gorilla/Dew-point-temp.gorilla" success! Total 100001 values. Finish time is 48.66ms
+Chimp decompress "/out/storage/Chimp/Dew-point-temp.chimp" success! Total 100001 values. Finish time is 49.97ms
+Elf decompress "/out/storage/Elf/PM10-dust.elf" success! Total 4808 values. Finish time is 0.71ms
+ElfPlus decompress "/out/storage/ElfPlus/PM10-dust.elfplus" success! Total 4808 values. Finish time is 0.61ms
+DeXOR decompress "/out/storage/DeXOR/PM10-dust.dexor" success! Total 4808 values. Finish time is 0.52ms
+Camel decompress "/out/storage/Camel/PM10-dust.camel" success! Total 4808 values. Finish time is 0.69ms
+Gorilla decompress "/out/storage/Gorilla/PM10-dust.gorilla" success! Total 4808 values. Finish time is 1.45ms
+Chimp decompress "/out/storage/Chimp/PM10-dust.chimp" success! Total 4808 values. Finish time is 1.42ms
+Elf decompress "/out/storage/Elf/IR-bio-temp.elf" success! Total 13860 values. Finish time is 2.83ms
+ElfPlus decompress "/out/storage/ElfPlus/IR-bio-temp.elfplus" success! Total 13860 values. Finish time is 2.42ms
+DeXOR decompress "/out/storage/DeXOR/IR-bio-temp.dexor" success! Total 13860 values. Finish time is 1.43ms
+Camel decompress "/out/storage/Camel/IR-bio-temp.camel" success! Total 13860 values. Finish time is 1.83ms
+Gorilla decompress "/out/storage/Gorilla/IR-bio-temp.gorilla" success! Total 13860 values. Finish time is 4.95ms
+Chimp decompress "/out/storage/Chimp/IR-bio-temp.chimp" success! Total 13860 values. Finish time is 5.09ms
+Elf decompress "/out/storage/Elf/Air-sensor.elf" success! Total 8664 values. Finish time is 5.11ms
+ElfPlus decompress "/out/storage/ElfPlus/Air-sensor.elfplus" success! Total 8664 values. Finish time is 5.18ms
+DeXOR decompress "/out/storage/DeXOR/Air-sensor.dexor" success! Total 8664 values. Finish time is 4.13ms
+Error happened at 3046 with v=34.434569825655 in Camel and decompress result is 47159.5
+Camel decompress "/out/storage/Camel/Air-sensor.camel" failed!
+Gorilla decompress "/out/storage/Gorilla/Air-sensor.gorilla" success! Total 8664 values. Finish time is 4.22ms
+Chimp decompress "/out/storage/Chimp/Air-sensor.chimp" success! Total 8664 values. Finish time is 4.54ms
+Elf decompress "/out/storage/Elf/City-lat.elf" success! Total 41001 values. Finish time is 14.34ms
+ElfPlus decompress "/out/storage/ElfPlus/City-lat.elfplus" success! Total 41001 values. Finish time is 13.74ms
+DeXOR decompress "/out/storage/DeXOR/City-lat.dexor" success! Total 41001 values. Finish time is 9.56ms
+Camel decompress "/out/storage/Camel/City-lat.camel" success! Total 41001 values. Finish time is 40.88ms
+Gorilla decompress "/out/storage/Gorilla/City-lat.gorilla" success! Total 41001 values. Finish time is 22.59ms
+Chimp decompress "/out/storage/Chimp/City-lat.chimp" success! Total 41001 values. Finish time is 20.74ms
+Elf decompress "/out/storage/Elf/Wind-Speed.elf" success! Total 4828 values. Finish time is 0.94ms
+ElfPlus decompress "/out/storage/ElfPlus/Wind-Speed.elfplus" success! Total 4828 values. Finish time is 0.87ms
+DeXOR decompress "/out/storage/DeXOR/Wind-Speed.dexor" success! Total 4828 values. Finish time is 0.65ms
+Camel decompress "/out/storage/Camel/Wind-Speed.camel" success! Total 4828 values. Finish time is 0.58ms
+Gorilla decompress "/out/storage/Gorilla/Wind-Speed.gorilla" success! Total 4828 values. Finish time is 2.28ms
+Chimp decompress "/out/storage/Chimp/Wind-Speed.chimp" success! Total 4828 values. Finish time is 2.21ms
+Elf decompress "/out/storage/Elf/Basel-temp.elf" success! Total 100001 values. Finish time is 41.12ms
+ElfPlus decompress "/out/storage/ElfPlus/Basel-temp.elfplus" success! Total 100001 values. Finish time is 41.56ms
+DeXOR decompress "/out/storage/DeXOR/Basel-temp.dexor" success! Total 100001 values. Finish time is 28.38ms
+Error happened at 2 with v=1.9005287 in Camel and decompress result is 2.0
+Camel decompress "/out/storage/Camel/Basel-temp.camel" failed!
+Gorilla decompress "/out/storage/Gorilla/Basel-temp.gorilla" success! Total 100001 values. Finish time is 51.59ms
+Chimp decompress "/out/storage/Chimp/Basel-temp.chimp" success! Total 100001 values. Finish time is 51.65ms
+Elf decompress "/out/storage/Elf/City-lon.elf" success! Total 41001 values. Finish time is 15.43ms
+ElfPlus decompress "/out/storage/ElfPlus/City-lon.elfplus" success! Total 41001 values. Finish time is 15.72ms
+DeXOR decompress "/out/storage/DeXOR/City-lon.dexor" success! Total 41001 values. Finish time is 10.54ms
+Camel decompress "/out/storage/Camel/City-lon.camel" success! Total 41001 values. Finish time is 14.10ms
+Gorilla decompress "/out/storage/Gorilla/City-lon.gorilla" success! Total 41001 values. Finish time is 23.93ms
+Chimp decompress "/out/storage/Chimp/City-lon.chimp" success! Total 41001 values. Finish time is 23.72ms
+results save in /out/Elf.csv
+results save in /out/ElfPlus.csv
+results save in /out/DeXOR.csv
+results save in /out/Camel.csv
+results save in /out/Gorilla.csv
+results save in /out/Chimp.csv
