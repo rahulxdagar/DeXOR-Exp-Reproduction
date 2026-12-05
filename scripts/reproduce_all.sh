@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Re-run every experiment in this repository, then rebuild all tables and figures.
 #
-#   scripts/reproduce_all.sh            everything (about 6 minutes on an Apple M5 Pro)
+#   scripts/reproduce_all.sh            everything (about 7 minutes on an Apple M5 Pro)
 #   scripts/reproduce_all.sh analysis   only rebuild tables and figures from results/
 #
 # Needs: git, Docker, Python 3 (a virtualenv in .venv is created from requirements.lock.txt).
@@ -66,12 +66,18 @@ if [ "${1:-}" != analysis ]; then
         | sed 's/^/native-jdk27 /'
     done
   } > results/timer/timer_cost.txt
+
+  # 8. second experiment: the paper's Figures 9 (sampling) and 10 (rho); ACB only, one run each
+  scripts/run_fig9.sh
+  scripts/run_fig10.sh
 fi
 
-# 8. tables and figures
+# 9. tables and figures
 "${PY[@]}" scripts/analyze_fig7.py results/fig7/docker-java8-1cpu results/fig7/native-jdk27 \
   results/fig7/docker-java8-1cpu-io-outside results/bench/docker-java8-1cpu
 "${PY[@]}" scripts/analyze_exactness.py
 "${PY[@]}" scripts/fig7_side_by_side.py docker-java8-1cpu
 "${PY[@]}" scripts/size_speed_correlation.py
+"${PY[@]}" scripts/analyze_fig9.py
+"${PY[@]}" scripts/analyze_fig10.py
 echo "done: see results/ and figures/"

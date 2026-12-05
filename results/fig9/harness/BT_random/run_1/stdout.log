@@ -1,0 +1,71 @@
+Elf compress "80%" success! Total 80000 values stored in "/tmp/storage/Elf/80%.elf". Finish time is 71.75ms and average bits is 41.89
+ElfPlus compress "80%" success! Total 80000 values stored in "/tmp/storage/ElfPlus/80%.elfplus". Finish time is 12.62ms and average bits is 39.89
+DeXOR compress "80%" success! Total 80000 values stored in "/tmp/storage/DeXOR/80%.dexor". Finish time is 19.17ms and average bits is 35.58
+Camel compress "80%" success! Total 2 values stored in "/tmp/storage/Camel/80%.camel". Finish time is 0.01ms and average bits is 32.00
+Gorilla compress "80%" success! Total 80000 values stored in "/tmp/storage/Gorilla/80%.gorilla". Finish time is 56.50ms and average bits is 63.13
+Chimp compress "80%" success! Total 80000 values stored in "/tmp/storage/Chimp/80%.chimp". Finish time is 6.74ms and average bits is 60.90
+Elf compress "100%" success! Total 100001 values stored in "/tmp/storage/Elf/100%.elf". Finish time is 9.46ms and average bits is 41.91
+ElfPlus compress "100%" success! Total 100001 values stored in "/tmp/storage/ElfPlus/100%.elfplus". Finish time is 10.88ms and average bits is 39.91
+DeXOR compress "100%" success! Total 100001 values stored in "/tmp/storage/DeXOR/100%.dexor". Finish time is 55.80ms and average bits is 35.62
+Camel compress "100%" success! Total 2 values stored in "/tmp/storage/Camel/100%.camel". Finish time is 0.00ms and average bits is 32.00
+Gorilla compress "100%" success! Total 100001 values stored in "/tmp/storage/Gorilla/100%.gorilla". Finish time is 8.20ms and average bits is 63.17
+Chimp compress "100%" success! Total 100001 values stored in "/tmp/storage/Chimp/100%.chimp". Finish time is 7.99ms and average bits is 60.94
+Elf compress "20%" success! Total 20000 values stored in "/tmp/storage/Elf/20%.elf". Finish time is 1.90ms and average bits is 41.88
+ElfPlus compress "20%" success! Total 20000 values stored in "/tmp/storage/ElfPlus/20%.elfplus". Finish time is 1.96ms and average bits is 39.90
+DeXOR compress "20%" success! Total 20000 values stored in "/tmp/storage/DeXOR/20%.dexor". Finish time is 3.30ms and average bits is 35.58
+Camel compress "20%" success! Total 2 values stored in "/tmp/storage/Camel/20%.camel". Finish time is 0.00ms and average bits is 32.00
+Gorilla compress "20%" success! Total 20000 values stored in "/tmp/storage/Gorilla/20%.gorilla". Finish time is 1.59ms and average bits is 63.10
+Chimp compress "20%" success! Total 20000 values stored in "/tmp/storage/Chimp/20%.chimp". Finish time is 1.57ms and average bits is 60.92
+Elf compress "40%" success! Total 40000 values stored in "/tmp/storage/Elf/40%.elf". Finish time is 3.63ms and average bits is 41.85
+ElfPlus compress "40%" success! Total 40000 values stored in "/tmp/storage/ElfPlus/40%.elfplus". Finish time is 3.55ms and average bits is 39.84
+DeXOR compress "40%" success! Total 40000 values stored in "/tmp/storage/DeXOR/40%.dexor". Finish time is 6.39ms and average bits is 35.61
+Camel compress "40%" success! Total 2 values stored in "/tmp/storage/Camel/40%.camel". Finish time is 0.00ms and average bits is 32.00
+Gorilla compress "40%" success! Total 40000 values stored in "/tmp/storage/Gorilla/40%.gorilla". Finish time is 3.21ms and average bits is 63.13
+Chimp compress "40%" success! Total 40000 values stored in "/tmp/storage/Chimp/40%.chimp". Finish time is 3.06ms and average bits is 60.92
+Elf compress "60%" success! Total 60000 values stored in "/tmp/storage/Elf/60%.elf". Finish time is 8.67ms and average bits is 41.86
+ElfPlus compress "60%" success! Total 60000 values stored in "/tmp/storage/ElfPlus/60%.elfplus". Finish time is 5.17ms and average bits is 39.85
+DeXOR compress "60%" success! Total 60000 values stored in "/tmp/storage/DeXOR/60%.dexor". Finish time is 9.43ms and average bits is 35.59
+Camel compress "60%" success! Total 2 values stored in "/tmp/storage/Camel/60%.camel". Finish time is 0.00ms and average bits is 32.00
+Gorilla compress "60%" success! Total 60000 values stored in "/tmp/storage/Gorilla/60%.gorilla". Finish time is 4.63ms and average bits is 63.15
+Chimp compress "60%" success! Total 60000 values stored in "/tmp/storage/Chimp/60%.chimp". Finish time is 4.51ms and average bits is 60.91
+Elf decompress "/tmp/storage/Elf/80%.elf" success! Total 80000 values. Finish time is 24.22ms
+ElfPlus decompress "/tmp/storage/ElfPlus/80%.elfplus" success! Total 80000 values. Finish time is 7.34ms
+DeXOR decompress "/tmp/storage/DeXOR/80%.dexor" success! Total 80000 values. Finish time is 7.48ms
+Error happened at 2 with v=25.360529 in Camel and decompress result is 25.02
+Camel decompress "/tmp/storage/Camel/80%.camel" failed!
+Gorilla decompress "/tmp/storage/Gorilla/80%.gorilla" success! Total 80000 values. Finish time is 56.62ms
+Chimp decompress "/tmp/storage/Chimp/80%.chimp" success! Total 80000 values. Finish time is 59.25ms
+Elf decompress "/tmp/storage/Elf/100%.elf" success! Total 100001 values. Finish time is 7.39ms
+ElfPlus decompress "/tmp/storage/ElfPlus/100%.elfplus" success! Total 100001 values. Finish time is 6.59ms
+DeXOR decompress "/tmp/storage/DeXOR/100%.dexor" success! Total 100001 values. Finish time is 5.43ms
+Error happened at 2 with v=4.8105288 in Camel and decompress result is 4.0
+Camel decompress "/tmp/storage/Camel/100%.camel" failed!
+Gorilla decompress "/tmp/storage/Gorilla/100%.gorilla" success! Total 100001 values. Finish time is 6.21ms
+Chimp decompress "/tmp/storage/Chimp/100%.chimp" success! Total 100001 values. Finish time is 5.41ms
+Elf decompress "/tmp/storage/Elf/20%.elf" success! Total 20000 values. Finish time is 1.49ms
+ElfPlus decompress "/tmp/storage/ElfPlus/20%.elfplus" success! Total 20000 values. Finish time is 1.40ms
+DeXOR decompress "/tmp/storage/DeXOR/20%.dexor" success! Total 20000 values. Finish time is 1.19ms
+Error happened at 2 with v=4.0305285 in Camel and decompress result is 4.001
+Camel decompress "/tmp/storage/Camel/20%.camel" failed!
+Gorilla decompress "/tmp/storage/Gorilla/20%.gorilla" success! Total 20000 values. Finish time is 1.22ms
+Chimp decompress "/tmp/storage/Chimp/20%.chimp" success! Total 20000 values. Finish time is 1.08ms
+Elf decompress "/tmp/storage/Elf/40%.elf" success! Total 40000 values. Finish time is 2.62ms
+ElfPlus decompress "/tmp/storage/ElfPlus/40%.elfplus" success! Total 40000 values. Finish time is 2.59ms
+DeXOR decompress "/tmp/storage/DeXOR/40%.dexor" success! Total 40000 values. Finish time is 2.45ms
+Error happened at 2 with v=10.280529 in Camel and decompress result is 10.0
+Camel decompress "/tmp/storage/Camel/40%.camel" failed!
+Gorilla decompress "/tmp/storage/Gorilla/40%.gorilla" success! Total 40000 values. Finish time is 2.34ms
+Chimp decompress "/tmp/storage/Chimp/40%.chimp" success! Total 40000 values. Finish time is 1.95ms
+Elf decompress "/tmp/storage/Elf/60%.elf" success! Total 60000 values. Finish time is 3.60ms
+ElfPlus decompress "/tmp/storage/ElfPlus/60%.elfplus" success! Total 60000 values. Finish time is 3.66ms
+DeXOR decompress "/tmp/storage/DeXOR/60%.dexor" success! Total 60000 values. Finish time is 3.07ms
+Error happened at 2 with v=17.15053 in Camel and decompress result is 17.0
+Camel decompress "/tmp/storage/Camel/60%.camel" failed!
+Gorilla decompress "/tmp/storage/Gorilla/60%.gorilla" success! Total 60000 values. Finish time is 3.36ms
+Chimp decompress "/tmp/storage/Chimp/60%.chimp" success! Total 60000 values. Finish time is 2.82ms
+results save in /out/Elf.csv
+results save in /out/ElfPlus.csv
+results save in /out/DeXOR.csv
+results save in /out/Camel.csv
+results save in /out/Gorilla.csv
+results save in /out/Chimp.csv

@@ -1,0 +1,7 @@
+DeXOR compress "POI-lat" success! Total 100001 values stored in "/tmp/storage/DeXOR/POI-lat.dexor". Finish time is 85.45ms and average bits is 58.35
+DeXOR compress "Air-sensor" success! Total 8664 values stored in "/tmp/storage/DeXOR/Air-sensor.dexor". Finish time is 4.77ms and average bits is 52.28
+DeXOR compress "POI-lon" success! Total 100001 values stored in "/tmp/storage/DeXOR/POI-lon.dexor". Finish time is 144.01ms and average bits is 60.42
+DeXOR decompress "/tmp/storage/DeXOR/POI-lat.dexor" success! Total 100001 values. Finish time is 9.84ms
+DeXOR decompress "/tmp/storage/DeXOR/Air-sensor.dexor" success! Total 8664 values. Finish time is 0.68ms
+DeXOR decompress "/tmp/storage/DeXOR/POI-lon.dexor" success! Total 100001 values. Finish time is 6.20ms
+results save in /out/rho_1/DeXOR.csv

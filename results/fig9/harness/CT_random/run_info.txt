@@ -1,0 +1,3 @@
+env=docker-java8-1cpu build=build runs=1 input=datasets/Sample/CT_random methods=Gorilla Chimp Elf ElfPlus Camel DeXOR
+date=2026-12-05T04:29:55Z host=Darwin 27.2.0 arm64
+cpu=Apple M5 Pro

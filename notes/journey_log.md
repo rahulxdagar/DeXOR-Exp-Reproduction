@@ -1,11 +1,14 @@
 # How we reproduced DeXOR's Figure 7
 
-This is the story of the reproduction in six phases, including what went wrong. The
+This is the story of the reproduction in seven phases, including what went wrong. The
 project report's "journey" section is written from it.
 
 **In short:** the compression ratio reproduces exactly. The speed results depend on how
 speed is measured, and in the setup closest to the authors' own scripts they do not hold.
 Along the way we found that DeXOR as published is not exactly lossless, and we fixed it.
+As a second experiment we reproduced Figures 9 and 10: the baselines match exactly, DeXOR's
+curves come from a slightly different version of the code, and two panels of Figure 9 are
+computed on only 1-386 values.
 
 ## Phase 1. Understanding the paper
 
@@ -195,6 +198,50 @@ paper's compression-ratio claim also holds for a truly lossless DeXOR.
 **The four datasets that stop early.** With the full files (empty values skipped), DeXOR's
 ACB changes by at most 0.6 bits (IR 8.01 to 8.62) and the ranking of methods stays the
 same. The early stop is a reporting problem, not a change to the conclusion.
+
+## Phase 7. A second experiment: Figures 9 and 10
+
+With Figure 7 done, we looked for a second figure that the authors' code can rerun
+unchanged. Figures 9 and 10 qualified, and both measure only compressed size, so they can be
+checked exactly:
+- **Figure 9** compresses six time-series datasets (AP, BT, BW, CT, DPT, WS) at sampling
+  ratios of 20-100%, with the values in time order ("continuous") or shuffled ("random"). The
+  authors ship all 60 input files in `datasets/Sample/`.
+- **Figure 10** shows DeXOR's ACB on AS, PA and PO for its exception-handler setting rho from
+  0 to 20 and for rho -> infinity. The driver reads rho from a `-config` file
+  (`DeXOR{rho:5}`) and passes it to both encoder and decoder.
+
+The paper's figures are vector graphics, so instead of reading values off the plot we took
+the exact coordinates of every point from the PDF and converted them with the axis ticks
+(`scripts/extract_paper_figures.py`). We ran the authors' benchmark once per input folder and
+once per rho (`scripts/run_fig9.sh`, `scripts/run_fig10.sh`, under a minute in total), and our
+checker on the same files with empty values skipped.
+
+**Figure 9.** All 270 points of Gorilla, Chimp, Elf, Elf+ and Camel equal the paper's to two
+decimals. DeXOR matches on 34 of 60 points; the other 26 differ by 0.02-0.88 bits, most on
+CT. There the paper shows about 12.15 bits in time order, while the published code gives
+11.27-12.07, and 11.33 at 100%, which is the paper's own Table 2 value for the same file.
+
+The odd-looking panels are AP and WS. The benchmark stops at the first empty value, and the
+shuffled files have empty values near the top, so it reads only 1, 24, 9, 7 and 4 values of
+AP and 386, 24, 331, 4 and 4 values of WS (the time-ordered files: 4,432-30,626 values). The
+paper's own numbers show it: at 20% every method except DeXOR is at exactly 64 bits (one
+value stored in full), and Gorilla's 56.00 bits at 60% is 504/9. The two effects the paper
+reads from these panels (Gorilla worst at 60% shuffled AP, the Elf methods hurt on shuffled WS)
+come from these few values. With the whole files every AP and WS curve stays within about one
+bit across the ratios. DeXOR has the lowest ACB at 49 of the 60 points (47 of 60 in the
+paper's own figure); Camel is lower on DPT in time order, on CT in time order at 20%, and on
+shuffled WS at every ratio (10.85 vs 11.50 bits).
+
+**Figure 10.** The shape repeats: ACB drops quickly with rho and then rises slowly, rho = 0
+beats rho = 1 on PO, rho -> infinity is worst, and the default rho = 8 is (among) the best
+for all three datasets. The level does not: our curve is 0.23 bits below the paper's on AS
+and 0.08 bits above it on PA. At rho = 8 our values are exactly the paper's Table 2 (52.28,
+57.86, 58.70), but the paper's Figure 10 is not (52.51, 57.77, 58.71). So Figure 10, like
+DeXOR's curves in Figure 9, was made with a version of DeXOR that differs from Table 2 and
+from the published code. Two smaller points: the figure marks rho = 9 with a vertical line
+although the text and the code use 8, and the text says that on PO "rho = 0 outperforms
+rho >= 1", while the figure (and our run) show that only rho = 1 is worse than rho = 0.
 
 ## Communication with the authors
 

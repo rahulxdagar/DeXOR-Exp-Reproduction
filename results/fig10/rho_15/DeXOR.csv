@@ -1,0 +1,4 @@
+Dataset,total,comp_speed,comp_bits,decomp_speed
+POI-lat,100001.00,5490.76,57.89,55199.09
+Air-sensor,8664.00,1274.65,52.30,112153.34
+POI-lon,100001.00,16405.13,58.76,139706.66
