@@ -73,15 +73,15 @@ def main():
         ax.plot([8], [float(tab2[ds])], ls="none", marker="X", ms=9, color=INK, zorder=4)
         ax.set_xticks(range(0, 21, 2))
         ax.set_title(ds, fontsize=9.5, color=INK)
-        ax.set_xlabel("rho", fontsize=8, color=INK2)
+        ax.set_xlabel("ρ", fontsize=9, color=INK2)
     axes[0].set_ylabel("ACB of DeXOR (bits per value)", fontsize=8, color=INK2)
     handles = [Line2D([], [], color=OURS, lw=1.6, marker="o", ms=3, label="ours (authors' code)"),
                Line2D([], [], color=PAPER, ls="none", marker="o", ms=7, mfc="none", label="paper's Figure 10"),
-               Line2D([], [], color=OURS, ls="--", lw=1, label="ours, rho -> inf"),
-               Line2D([], [], color=PAPER, ls=":", lw=1.2, label="paper, rho -> inf"),
-               Line2D([], [], color=INK, ls="none", marker="X", ms=8, label="paper's Table 2 (rho = 8)")]
+               Line2D([], [], color=OURS, ls="--", lw=1, label="ours, ρ → ∞"),
+               Line2D([], [], color=PAPER, ls=":", lw=1.2, label="paper, ρ → ∞"),
+               Line2D([], [], color=INK, ls="none", marker="X", ms=8, label="paper's Table 2 (ρ = 8)")]
     fig.legend(handles=handles, loc="outside lower center", ncol=5, fontsize=8.5, frameon=False)
-    fig.suptitle("DeXOR Fig. 10 reproduced: ACB against rho on AS, PA and PO (each panel has its own scale)",
+    fig.suptitle("DeXOR Fig. 10 reproduced: ACB against ρ on AS, PA and PO (each panel has its own scale)",
                  fontsize=10.5, color=INK, x=0.01, ha="left")
     fig.savefig(ROOT / "figures" / "fig10_ours_vs_paper.png", dpi=200)
     plt.close(fig)
