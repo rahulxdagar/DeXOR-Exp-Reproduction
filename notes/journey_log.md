@@ -200,9 +200,14 @@ file format, makes DeXOR exact on all 22 datasets and costs almost nothing: comp
 about 10% slower in our clean benchmark, and decompression speed is unchanged. So the
 paper's compression-ratio claim also holds for a truly lossless DeXOR.
 
-**The four datasets that stop early.** With the full files (empty values skipped), DeXOR's
-ACB changes by at most 0.6 bits (IR 8.01 to 8.62) and the ranking of methods stays the
-same. The early stop is a reporting problem, not a change to the conclusion.
+**The four datasets that stop early.** This is a mistake in the benchmark code: an empty
+value should be skipped, not treated as the end of the file. We kept it in the main runs on
+purpose, because the paper's numbers were produced with it; fixing it there would make our
+numbers differ from the paper's for a reason unrelated to reproducibility. With the full
+files (empty values skipped), DeXOR's ACB changes by at most 0.6 bits (IR 8.01 to 8.62) and
+that of the earlier methods by up to 4.0 bits (Gorilla on PM, 32.12 to 28.14), but the
+ranking of methods on each of the four datasets stays the same. For Figure 7 the mistake
+does not change the conclusion; for Figure 9 it does (Phase 7).
 
 ## Phase 7. A second experiment: Figures 9 and 10
 
