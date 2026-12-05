@@ -30,8 +30,7 @@ value. A clean benchmark agrees with the faithful run. We also found that DeXOR 
 is not bit-exact: 1-32% of values come back 1 ulp off. A small decoder change (patch 0004)
 makes it bit-exact at no cost in ratio. The authors' benchmark also stops at the first empty
 value, so it reads only 5-14% of AP, PM, IR and WS. Reading the whole files (patch 0005)
-changes those cells by up to 4 bits but does not change whether any of the paper's claims
-holds. Details are in [notes/journey_log.md](notes/journey_log.md).
+changes those cells by up to 4 bits but not the conclusions. Details are in [notes/journey_log.md](notes/journey_log.md).
 
 | | Paper | Ours, authors' harness, Java 8, 1 CPU |
 |---|---|---|

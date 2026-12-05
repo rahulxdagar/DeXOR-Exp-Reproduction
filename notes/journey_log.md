@@ -281,11 +281,21 @@ calls, so the timing is unchanged. We reran Figure 7 with this build in the fait
   from 1.06 to 1.07 for decompression. DeXOR is the fastest decompressor on 8 of 22 datasets
   instead of 7. The extra one is BP, one of the 18 unchanged datasets, so this too is drift.
 - **The paper's claims.** The outcome is the same as in the faithful runs: the three
-  compression-ratio claims hold and the five speed claims fail.
+  compression-ratio claims hold and the five speed claims fail. S4 needs care. Our script
+  counts it as holding when DeXOR is the fastest decompressor on the low-dp datasets, and
+  there DeXOR and Chimp are within about 1% of each other in every run of both builds.
+  So that check can flip between repeated runs: it did for this build in the fresh-clone
+  check below. By the paper's own margins (31% ahead of Camel and 41% ahead of Gorilla;
+  ours: 7-10%) S4 fails in every run.
 
 So the early stop changes individual cells of Table 2 by up to 4 bits, but not the
 conclusions we draw from Figure 7. The main results stay on the faithful build, because
 that is the code that produced the paper's numbers.
+
+We then repeated the fresh-clone check with this phase included. The whole pipeline ran
+without errors in 476 seconds (about 8 minutes). Every bit count was identical, in all
+setups and in the Figure 9 and 10 runs, and the Docker speeds were within a median of
+1-4% of the committed runs.
 
 ## Communication with the authors
 
