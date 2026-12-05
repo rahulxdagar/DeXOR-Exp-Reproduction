@@ -72,7 +72,7 @@ def style(ax):
         ax.spines[s].set_visible(False)
     for s in ("left", "bottom"):
         ax.spines[s].set_color(INK2)
-    ax.tick_params(colors=INK2, labelsize=7)
+    ax.tick_params(colors=INK2, labelsize=7.5)
     ax.yaxis.grid(True, color=GRID, linewidth=0.7)
     ax.set_axisbelow(True)
 
@@ -82,7 +82,7 @@ def methods_for(ds):
 
 
 def fig_compare(t):
-    fig, axes = plt.subplots(2, 6, figsize=(13, 4.6), layout="constrained")
+    fig, axes = plt.subplots(2, 6, figsize=(10.5, 4.6), layout="constrained")
     for i, kind in enumerate(KINDS):
         for j, ds in enumerate(DATASETS):
             ax = axes[i, j]
@@ -92,17 +92,17 @@ def fig_compare(t):
                 ax.plot(s.ratio_pct, s.acb_ours, color=COLOR[m], lw=1.3, marker=MARKER[m], ms=3.2, zorder=3)
                 ax.plot(s.ratio_pct, s.acb_paper, ls="none", marker=MARKER[m], ms=8, mfc="none", mec=COLOR[m],
                         mew=0.9, zorder=2)
-            ax.set_title(f"{ds} ({kind})", fontsize=9, color=INK)
-            ax.set_xticks(RATIOS)
+            ax.set_title(f"{ds} ({kind})", fontsize=9.5, color=INK)
+            ax.set_xticks(RATIOS, [str(r) for r in RATIOS], fontsize=7)
             if i == 1:
-                ax.set_xlabel("Sampling ratio (%)", fontsize=7.5, color=INK2)
+                ax.set_xlabel("Sampling ratio (%)", fontsize=8, color=INK2)
             if j == 0:
-                ax.set_ylabel("ACB (bits per value)", fontsize=7.5, color=INK2)
+                ax.set_ylabel("ACB (bits per value)", fontsize=8, color=INK2)
     handles = [Line2D([], [], color=COLOR[m], marker=MARKER[m], ms=5, lw=1.3, label=lab(m)) for m in METHODS]
     handles += [Line2D([], [], color=INK2, lw=1.3, marker="o", ms=3.2, label="ours (line)"),
                 Line2D([], [], color=INK2, ls="none", marker="o", ms=8, mfc="none", label="paper (hollow)")]
-    fig.legend(handles=handles, loc="outside lower center", ncol=8, fontsize=8, frameon=False)
-    fig.suptitle("DeXOR Fig. 9 reproduced with the authors' benchmark (lines) over the values plotted in the paper "
+    fig.legend(handles=handles, loc="outside lower center", ncol=8, fontsize=8.5, frameon=False)
+    fig.suptitle("DeXOR Fig. 9 reproduced: the authors' benchmark (lines) over the paper's plotted values "
                  "(hollow markers)", fontsize=10.5, color=INK, x=0.01, ha="left")
     fig.savefig(FIG / "fig9_ours_vs_paper.png", dpi=200)
     plt.close(fig)
@@ -110,7 +110,7 @@ def fig_compare(t):
 
 def fig_full(t):
     panels = [("AP", "continuous"), ("AP", "random"), ("WS", "continuous"), ("WS", "random")]
-    fig, axes = plt.subplots(1, 4, figsize=(13, 3.4), layout="constrained")
+    fig, axes = plt.subplots(1, 4, figsize=(10.5, 3.3), layout="constrained")
     for ax, (ds, kind) in zip(axes, panels):
         style(ax)
         sub = t[(t.dataset == ds) & (t.sampling == kind)]
@@ -120,18 +120,18 @@ def fig_full(t):
                     mew=0.8, zorder=2)
             ax.plot(s.ratio_pct, s.acb_full_file, color=COLOR[m], lw=1.6, marker=MARKER[m], ms=3.5, zorder=3)
         read = sub[sub.method == "Gorilla"].sort_values("ratio_pct")
-        ax.set_xticks(RATIOS, [f"{r}%\n{n:,}" for r, n in zip(read.ratio_pct, read.values_read)], fontsize=6.5)
-        ax.set_title(f"{ds} ({kind})", fontsize=9, color=INK)
-        ax.set_xlabel("sampling ratio / values the benchmark reads", fontsize=7, color=INK2)
+        ax.set_xticks(RATIOS, [f"{r}%\n{n:,}" for r, n in zip(read.ratio_pct, read.values_read)], fontsize=7)
+        ax.set_title(f"{ds} ({kind})", fontsize=9.5, color=INK)
+        ax.set_xlabel("sampling ratio / values read", fontsize=8, color=INK2)
         ax.set_ylim(0, 66)
     axes[0].set_ylabel("ACB (bits per value)", fontsize=7.5, color=INK2)
     handles = [Line2D([], [], color=COLOR[m], marker=MARKER[m], ms=5, lw=1.4, label=lab(m)) for m in METHODS]
     handles += [Line2D([], [], color=INK2, lw=0.9, ls="--", marker="o", ms=6, mfc="none",
                        label="as read by the benchmark (= paper)"),
                 Line2D([], [], color=INK2, lw=1.6, marker="o", ms=3.5, label="whole file, empty values skipped")]
-    fig.legend(handles=handles, loc="outside lower center", ncol=8, fontsize=8, frameon=False)
-    fig.suptitle("AP and WS in Fig. 9: the benchmark stops at the first empty value; with the whole file every "
-                 "curve is flat", fontsize=10.5, color=INK, x=0.01, ha="left")
+    fig.legend(handles=handles, loc="outside lower center", ncol=4, fontsize=8.5, frameon=False)
+    fig.suptitle("AP and WS in Fig. 9: the benchmark stops at the first empty value; whole files give flat curves",
+                 fontsize=10.5, color=INK, x=0.01, ha="left")
     fig.savefig(FIG / "fig9_full_files.png", dpi=200)
     plt.close(fig)
 
