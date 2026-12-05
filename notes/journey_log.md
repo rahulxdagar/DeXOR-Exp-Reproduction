@@ -33,8 +33,9 @@ work out ourselves:
 - how speed is timed (per value or per file, with or without warm-up, with or without
   file reading and writing);
 - which Java version and settings were used;
-- what exactly "low-dp" means (the caption says 7 or fewer decimal places, but two such
-  datasets are missing from the top row);
+- what exactly "low-dp" means (the caption of Table 2 says dp ≤ 7, where the data precision
+  dp = p - q + 1 is the number of meaningful decimal digits, but three such datasets are
+  missing from the top row);
 - how big the datasets are (the text says "up to several hundred million points").
 
 ## Phase 2. Choosing the experiment
@@ -86,8 +87,10 @@ AP 10,921 of 100,001 values, PM 4,808 of 100,002, IR 13,860 of 100,000, and WS 4
 4. **The bit counts are honest.** ACB is the number of bits the encoder reports; we checked
    it against the real file sizes and they agree.
 5. **"Low-dp" means "where Camel works".** The paper's averages for the top row can only be
-   recomputed with the 13 datasets where Camel has a result. FP (3 decimal places) and AP
-   (7) are left out, although the caption says 7 or fewer.
+   recomputed with the 13 datasets where Camel has a result. FP (dp = 3) and AP
+   (dp = 7, the paper's Figure 4) are left out, although Table 2's caption defines low-dp as
+   dp ≤ 7. By our own count (`results/datasets/dataset_profile.csv`) BM is a third: none of
+   its values has more than 7 meaningful digits.
 6. **Speed unit.** The code measures bytes per millisecond. Table 2 shows that number
    divided by 1000 (MB/s). Figure 8's axis label ("x10^4 MB/s") is wrong; it shows the raw
    bytes per millisecond.
@@ -136,8 +139,10 @@ at 158 MB/s against Chimp's 162.
 What holds in every setup: DeXOR decompresses much faster than Elf and Elf+, and compresses
 faster than Camel. What does not: DeXOR against Gorilla and Chimp, in either direction.
 
-Our absolute speeds are 3-10 times the paper's in the faithful setup (1.3-25 times across
-all four setups, geometric means), because our machine is newer and the setups differ.
+Our geometric-mean speeds are 3.0-9.5 times the paper's in the faithful setup over all 22
+datasets, and 2.6-15.9 times on the low-dp datasets, where Camel's compression is the outlier.
+Our machine is newer, but the setup matters as much: on the same machine the 22-dataset
+ratio ranges from 1.3 (macOS) to 24.9 (clean benchmark) across the four setups.
 That is why we compare methods with each other rather than raw MB/s.
 
 **Why the speed results move.** We found three measurement effects:

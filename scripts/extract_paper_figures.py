@@ -1,4 +1,4 @@
-"""Read the plotted values of Figures 9 and 10 out of the DeXOR paper PDF.
+"""Take Figure 7 and the plotted values of Figures 9 and 10 out of the DeXOR paper PDF.
 
     pip install pymupdf
     python -I scripts/extract_paper_figures.py <DeXOR.pdf>
@@ -9,8 +9,12 @@ ticks and their labels, fits the linear map from page coordinates to data values
 converts the polyline of each method back into numbers. Methods are identified by line
 colour (the matplotlib default colours used in the paper's legend).
 
-Writes data/paper_fig9.csv and data/paper_fig10.csv. These files are committed, so the
-rest of the pipeline does not need the PDF; this script documents where they come from.
+Figure 7 (page 9) is copied as an image: everything drawn between the top of its legend
+and its caption, so the paper's own caption is left out.
+
+Writes figures/fig7_original_paper.png, data/paper_fig9.csv and data/paper_fig10.csv. These
+files are committed, so the rest of the pipeline does not need the PDF; this script
+documents where they come from.
 """
 import re
 import sys
@@ -20,7 +24,8 @@ from pathlib import Path
 import pymupdf
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGE = 10  # page 11, zero-based
+PAGE = 10  # page 11, zero-based: Figures 9 and 10
+FIG7_PAGE = 8  # page 9: Figure 7
 
 FIG9_COLOURS = {
     (0.122, 0.467, 0.706): "Gorilla",
@@ -182,8 +187,27 @@ def fig10(page, drawings):
     return res, marked
 
 
+def fig7_image(doc, out):
+    """Figure 7 without its caption: the drawings and text between its legend and caption."""
+    page = doc[FIG7_PAGE]
+    cap = page.search_for("Figure 7:")[0]
+    legend = next(r for r in page.search_for("DeXOR (ours)") if r.y1 < cap.y0)
+    # white-filled paths are the tiles of the hatch patterns; they are clipped when drawn and
+    # reach outside the figure, so they are left out of the bounds
+    parts = [d["rect"] for d in page.get_drawings() if rgb(d.get("fill")) != (1.0, 1.0, 1.0)]
+    parts += [pymupdf.Rect(b["bbox"]) for b in page.get_text("dict")["blocks"]]
+    box = None
+    for r in parts:
+        if r.y0 >= legend.y0 - 12 and r.y1 <= cap.y0 and r.x0 >= cap.x0 - 60:
+            box = r if box is None else box | r
+    page.get_pixmap(dpi=500, clip=box + (-2, -2, 2, 2)).save(out)
+    return box
+
+
 def main():
     doc = pymupdf.open(sys.argv[1])
+    box = fig7_image(doc, ROOT / "figures/fig7_original_paper.png")
+    print(f"Figure 7: page 9, x {box.x0:.1f}-{box.x1:.1f}, y {box.y0:.1f}-{box.y1:.1f} pt (caption left out)")
     page = doc[PAGE]
     drawings = page.get_drawings()
     f9 = fig9(page, drawings)

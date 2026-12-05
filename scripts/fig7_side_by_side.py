@@ -2,8 +2,8 @@
 
     .venv/bin/python -I scripts/fig7_side_by_side.py [setup=docker-java8-1cpu]
 
-Left: figures/fig7_original_paper.png, an unmodified crop of Figure 7 from the paper
-(page 9 of the PVLDB PDF, rendered at 500 dpi). Right: figures/fig7_ours_<setup>.png,
+Left: figures/fig7_original_paper.png, Figure 7 cropped from the paper without its caption
+(page 9 of the PVLDB PDF, rendered at 500 dpi by extract_paper_figures.py). Right: figures/fig7_ours_<setup>.png,
 made by analyze_fig7.py. Writes figures/fig7_side_by_side.png.
 """
 import sys
@@ -42,8 +42,8 @@ fig.suptitle("DeXOR Figure 7: the paper's original (left) and our reproduction (
              x=0.01, ha="left", fontsize=19, color=INK)
 fig.text(0.01, 0.035,
          "Colours differ: the paper draws DeXOR in orange, ours in green (method names are on our x-axes). "
-         "ACB panels match exactly; our speeds are higher (faster machine) and Gorilla/Chimp overtake DeXOR in compression.\n"
-         "Left image: unmodified crop of the original figure, (c) the authors, CC BY-NC-ND 4.0 "
+         "ACB panels match exactly; our speeds are higher (newer machine, different setup) and Gorilla/Chimp overtake DeXOR in compression.\n"
+         "Left image: the original figure without its caption, (c) the authors, CC BY-NC-ND 4.0 "
          "(creativecommons.org/licenses/by-nc-nd/4.0).",
          fontsize=11.5, color=INK2, va="bottom")
 fig.savefig(FIG / "fig7_side_by_side.png", dpi=150)

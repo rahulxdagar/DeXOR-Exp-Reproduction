@@ -180,7 +180,8 @@ scripts/run_fig10.sh && .venv/bin/python -I scripts/analyze_fig10.py
 
 ## Figures
 
-- `fig7_original_paper.png`: the paper's Figure 7, cropped unchanged from page 9 of the PDF
+- `fig7_original_paper.png`: the paper's Figure 7, cropped from page 9 of the PDF without its caption
+  (`scripts/extract_paper_figures.py`)
 - `fig7_side_by_side.png`: the paper's original Figure 7 next to ours
 - `fig7_paper.png`: Figure 7 redrawn from the paper's Table 2
 - `fig7_ours_<setup>.png`, `fig7_compare_<setup>.png`: our Figure 7, and paper vs ours
@@ -193,6 +194,6 @@ scripts/run_fig10.sh && .venv/bin/python -I scripts/analyze_fig10.py
 ## License
 
 The authors' code under `upstream/` keeps its own license. `figures/fig7_original_paper.png`
-is Figure 7 of Lv et al., PVLDB 19(5), 2026, (c) the authors, used unchanged under
+is Figure 7 of Lv et al., PVLDB 19(5), 2026, (c) the authors, without its caption, used under
 [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). Our scripts and notes are
 for coursework.
