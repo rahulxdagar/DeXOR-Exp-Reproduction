@@ -207,7 +207,8 @@ numbers differ from the paper's for a reason unrelated to reproducibility. With 
 files (empty values skipped), DeXOR's ACB changes by at most 0.6 bits (IR 8.01 to 8.62) and
 that of the earlier methods by up to 4.0 bits (Gorilla on PM, 32.12 to 28.14), but the
 ranking of methods on each of the four datasets stays the same. For Figure 7 the mistake
-does not change the conclusion; for Figure 9 it does (Phase 7).
+does not change the conclusion; for Figure 9 it does (Phase 7). Phase 8 fixes it in the
+benchmark itself and reruns Figure 7.
 
 ## Phase 7. A second experiment: Figures 9 and 10
 
@@ -252,6 +253,39 @@ DeXOR's curves in Figure 9, was made with a version of DeXOR that differs from T
 from the published code. Two smaller points: the figure marks rho = 9 with a vertical line
 although the text and the code use 8, and the text says that on PO "rho = 0 outperforms
 rho >= 1", while the figure (and our run) show that only rho = 1 is worse than rho = 0.
+
+## Phase 8. Fixing the early stop (patch 0005)
+
+Our checker had already shown the effect of the early stop on ACB, but the speeds still came
+from the shortened files. So we fixed the authors' benchmark itself. In
+`TableStreamer.next()`, a row with an empty value is now skipped, and the end of the file is
+reported only when no rows are left (`patches/0005-skip-empty-values.patch`, build variant
+`build-skip`). The authors' code has a commented-out line in `TableStreamer.get()` that
+would have turned empty values into 0 (`// fill null`). We skip them instead, because a made-up 0
+would change the data being compressed. Both builders call `next()` outside their timed
+calls, so the timing is unchanged. We reran Figure 7 with this build in the faithful setup
+(Java 8 in Docker, 1 CPU, 10 runs) and compared the two with `scripts/analyze_skip_empty.py`
+(`results/fig7/docker-java8-1cpu-skip-empty/analysis/summary.md`).
+
+- **Checks.** The benchmark now reads every non-empty value: AP 95,928, PM 93,662, IR 99,602
+  and WS 99,132. The other 18 datasets give exactly the same ACB as before. On the four
+  datasets, the ACB equals what our checker computed for the whole files.
+- **Sizes.** On the four datasets, ACB changes by between -3.98 bits (Gorilla on PM, 32.12
+  to 28.14) and +3.51 bits (Chimp on IR, 43.36 to 46.87). DeXOR changes by at most 0.61 bits
+  (IR, 8.01 to 8.62). The ranking of methods by ACB stays the same on all four. Over all 22
+  datasets, DeXOR's geomean goes from 17.82 to 17.90 bits and Elf+'s from 27.31 to 27.53. On
+  the low-dp datasets, DeXOR is 13.9% below Camel instead of 14.5%.
+- **Speeds.** Speeds rose by about 1-4% on the 18 datasets whose input did not change
+  (geomean per method, 1.3% to 4.2%), so this is drift between the two sessions, not an
+  effect of the patch. Relative to Gorilla, DeXOR stays at 0.49 for compression and goes
+  from 1.06 to 1.07 for decompression. DeXOR is the fastest decompressor on 8 of 22 datasets
+  instead of 7. The extra one is BP, one of the 18 unchanged datasets, so this too is drift.
+- **The paper's claims.** The outcome is the same as in the faithful runs: the three
+  compression-ratio claims hold and the five speed claims fail.
+
+So the early stop changes individual cells of Table 2 by up to 4 bits, but not the
+conclusions we draw from Figure 7. The main results stay on the faithful build, because
+that is the code that produced the paper's numbers.
 
 ## Communication with the authors
 

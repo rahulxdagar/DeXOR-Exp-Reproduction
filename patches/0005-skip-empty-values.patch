@@ -1,0 +1,38 @@
+diff -ruN a/src/main/java/utils/TableStreamer.java b/src/main/java/utils/TableStreamer.java
+--- a/src/main/java/utils/TableStreamer.java	2026-12-05 00:36:59
++++ b/src/main/java/utils/TableStreamer.java	2026-12-05 00:36:59
+@@ -36,15 +36,31 @@
+         next();
+     }
+ 
++    /*
++     * REPRODUCTION PATCH 0005 (empty values are skipped, not taken as the end of the file).
++     * Upstream returns every row. A row with an empty value then makes Double.parseDouble
++     * throw in CompBuilder and DecompBuilder, and both treat any exception as the end of the
++     * file, so AP, PM, IR and WS are read only up to their first empty value. This version
++     * skips such rows and reports the end of the file only when no rows are left. Both
++     * builders call next() outside their timed calls, so the timing itself is unchanged.
++     */
+     public void next() throws Exception {
+-        if (it.hasNext()) {
++        while (it.hasNext()) {
+             current_row = it.next();
++            if (hasEmptyField(current_row)) continue;
+             for (int i = 0; i < column.size(); i++) {
+                 series[i].add(current_row.get(i));
+             }
+-        } else {
+-            throw new Exception("EOF");
++            return;
+         }
++        throw new Exception("EOF");
++    }
++
++    private static boolean hasEmptyField(CSVRecord row) {
++        for (String v : row) {
++            if (v.trim().isEmpty()) return true;
++        }
++        return false;
+     }
+ 
+     public String get(int id) {

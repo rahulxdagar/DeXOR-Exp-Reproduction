@@ -13,6 +13,8 @@
 #             build-exact  upstream + patches/0001 + patches/0004 (DeXOR decoder rebuilds the
 #                        exact decimal; encoder falls back to the exception path otherwise).
 #             build-exact-io  build-exact + patches/0002, for timing it with the clean benchmark.
+#             build-skip   upstream + patches/0001 + patches/0005 (empty values are skipped instead
+#                        of ending the file, so AP, PM, IR and WS are read in full).
 #
 # The jar is compiled with Java 8 inside Docker, like the authors' Dockerfile.
 set -euo pipefail
@@ -41,6 +43,7 @@ case "$VARIANT" in
   build-exact) PATCHES+=("$ROOT/patches/0004-dexor-exact-decimal-decoder.patch") ;;
   build-exact-io) PATCHES+=("$ROOT/patches/0002-io-outside-timed-region.patch"
                             "$ROOT/patches/0004-dexor-exact-decimal-decoder.patch") ;;
+  build-skip) PATCHES+=("$ROOT/patches/0005-skip-empty-values.patch") ;;
   *) echo "unknown variant $VARIANT" >&2; exit 1 ;;
 esac
 for p in "${PATCHES[@]}"; do

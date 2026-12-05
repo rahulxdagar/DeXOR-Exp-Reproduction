@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Re-run every experiment in this repository, then rebuild all tables and figures.
 #
-#   scripts/reproduce_all.sh            everything (about 7 minutes on an Apple M5 Pro)
+#   scripts/reproduce_all.sh            everything (about 8 minutes on an Apple M5 Pro)
 #   scripts/reproduce_all.sh analysis   only rebuild tables and figures from results/
 #
 # Needs: git, Docker, Python 3 (a virtualenv in .venv is created from requirements.lock.txt).
@@ -17,7 +17,7 @@ PY=(.venv/bin/python -I)
 
 if [ "${1:-}" != analysis ]; then
   # 1. builds: upstream + patches, compiled with Java 8 in Docker
-  for v in build build-io build-strict build-exact build-exact-io; do
+  for v in build build-io build-strict build-exact build-exact-io build-skip; do
     scripts/setup.sh "$v"
     scripts/build_harness.sh "$v"
   done
@@ -26,10 +26,11 @@ if [ "${1:-}" != analysis ]; then
   scripts/machine_info.sh > /dev/null
   "${PY[@]}" scripts/dataset_stats.py upstream/DeXOR/datasets/Overall results/datasets/dataset_profile.csv
 
-  # 3. Figure 7 with the authors' harness: faithful, native, I/O untimed (10 runs each)
+  # 3. Figure 7 with the authors' harness: faithful, native, I/O untimed, empty values skipped (10 runs each)
   scripts/run_authors_harness.sh docker-java8-1cpu 10 results/fig7/docker-java8-1cpu
   scripts/run_authors_harness.sh native-jdk 10 results/fig7/native-jdk27
   BUILD_VARIANT=build-io scripts/run_authors_harness.sh docker-java8-1cpu 10 results/fig7/docker-java8-1cpu-io-outside
+  BUILD_VARIANT=build-skip scripts/run_authors_harness.sh docker-java8-1cpu 10 results/fig7/docker-java8-1cpu-skip-empty
 
   # 4. clean benchmark (20 warm-up + 50 timed repetitions, one JVM per method)
   scripts/run_bench.sh results/bench/docker-java8-1cpu 20 50
@@ -76,6 +77,7 @@ fi
 "${PY[@]}" scripts/analyze_fig7.py results/fig7/docker-java8-1cpu results/fig7/native-jdk27 \
   results/fig7/docker-java8-1cpu-io-outside results/bench/docker-java8-1cpu
 "${PY[@]}" scripts/analyze_exactness.py
+"${PY[@]}" scripts/analyze_skip_empty.py
 "${PY[@]}" scripts/fig7_side_by_side.py docker-java8-1cpu
 "${PY[@]}" scripts/size_speed_correlation.py
 "${PY[@]}" scripts/analyze_fig9.py

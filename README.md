@@ -28,7 +28,10 @@ claims holds. The same harness on macOS reproduces, and even exaggerates, the pa
 ranking. The reason is that the harness times disk I/O and calls the timer around every
 value. A clean benchmark agrees with the faithful run. We also found that DeXOR as published
 is not bit-exact: 1-32% of values come back 1 ulp off. A small decoder change (patch 0004)
-makes it bit-exact at no cost in ratio. Details are in [notes/journey_log.md](notes/journey_log.md).
+makes it bit-exact at no cost in ratio. The authors' benchmark also stops at the first empty
+value, so it reads only 5-14% of AP, PM, IR and WS. Reading the whole files (patch 0005)
+changes those cells by up to 4 bits but does not change whether any of the paper's claims
+holds. Details are in [notes/journey_log.md](notes/journey_log.md).
 
 | | Paper | Ours, authors' harness, Java 8, 1 CPU |
 |---|---|---|
@@ -123,6 +126,7 @@ MB/s.
 | `patches/0002-io-outside-timed-region.patch` | sensitivity study: compressed file written/read outside the timed calls |
 | `patches/0003-dexor-strict-bit-exact-check.patch` | DeXOR encoder rejects values its decoder would not rebuild exactly |
 | `patches/0004-dexor-exact-decimal-decoder.patch` | DeXOR decoder rebuilds the exact decimal; encoder mirrors it |
+| `patches/0005-skip-empty-values.patch` | the benchmark skips empty values instead of stopping at the first one |
 | `harness/src/repro/` | our Java tools: `Verify` (losslessness and size), `Bench` (clean timing), `TimerCost`, `Data` |
 | `scripts/` | build, run and analysis scripts (see below) |
 | `data/paper_table2.csv` | Table 2 of the paper, transcribed |
@@ -151,7 +155,7 @@ digest), because the authors' Dockerfile image `openjdk:8-jdk-slim` no longer ex
 ```sh
 git clone --recurse-submodules https://github.com/rahulxdagar/DeXOR-Exp-Reproduction.git
 cd DeXOR-Exp-Reproduction
-scripts/reproduce_all.sh            # everything, about 7 min on an Apple M5 Pro
+scripts/reproduce_all.sh            # everything, about 8 min on an Apple M5 Pro
 scripts/reproduce_all.sh analysis   # only rebuild tables and figures from results/
 ```
 
@@ -167,7 +171,7 @@ scripts/run_fig10.sh && .venv/bin/python -I scripts/analyze_fig10.py
 ```
 
 `scripts/setup.sh` variants: `build` (faithful), `build-io` (+0002), `build-strict` (+0003),
-`build-exact` (+0004), `build-exact-io` (+0002 +0004).
+`build-exact` (+0004), `build-exact-io` (+0002 +0004), `build-skip` (+0005).
 
 ## Measurement setups
 
@@ -176,6 +180,7 @@ scripts/run_fig10.sh && .venv/bin/python -I scripts/analyze_fig10.py
 | Authors' harness, Java 8, 1 CPU | upstream + 0001 | authors' (per value, cold, file I/O inside timer); compressed files inside the container |
 | Authors' harness, JDK 27 macOS | upstream + 0001 | same, on the host; compressed files inside the repository folder (where the folder is matters: `scripts/native_location_test.sh`) |
 | Authors' harness, I/O untimed | + 0002 | same, but no file I/O inside the timer |
+| Authors' harness, empty values skipped | + 0005 | same as the first row; AP, PM, IR and WS read in full (`scripts/analyze_skip_empty.py`) |
 | Clean benchmark (`Bench`) | + 0002 | 20 warm-up + 50 timed repetitions, one timer pair per loop, one JVM per method |
 
 ## Figures
